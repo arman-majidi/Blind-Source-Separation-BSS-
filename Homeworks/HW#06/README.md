@@ -1,10 +1,10 @@
 # Homework 6: Noisy Sparse Signal Recovery (BP, MP, and LASSO via Coordinate Descent), Low-Coherence Frame Design, and Dictionary Learning via MOD & K-SVD
 
-**Course:** Blind Source Separation  
-**Instructor:** Dr. Saeed Akhavan  
-**Author:** Arman Majidi  
-**Student ID:** 810100205  
-**University:** University of Tehran  
+**Course:** Blind Source Separation
+**Instructor:** Dr. Saeed Akhavan
+**Author:** Arman Majidi
+**Student ID:** 810100205
+**University:** University of Tehran
 **Semester:** Spring 2024-2025
 
 ## 1. Overview & Assignment Structure
@@ -325,7 +325,7 @@ Under this construction, the minimum angular separation between any two lines is
 
 ```math
 \boxed{
-\mu\left(D_{2 \times N}\right) = \cos\!\left(\frac{\pi}{N}\right), \qquad N \ge 2.
+\mu\left(D_{2 \times N}\right) = \cos\left(\frac{\pi}{N}\right), \qquad N \ge 2.
 }
 ```
 
@@ -396,7 +396,7 @@ Both **MOD** and **K-SVD** solve this non-convex joint optimization via **Altern
 
 ```math
 \mathrm{RErr}(\mathrm{iter}) = \frac{\left\|X - \hat{D}\hat{S}\right\|_F^2}{\|X\|_F^2}
-= \frac{\mathrm{tr}\!\left((X - \hat{D}\hat{S})(X - \hat{D}\hat{S})^T\right)}{\mathrm{tr}\!\left(X X^T\right)}.
+= \frac{\mathrm{tr}\left((X - \hat{D}\hat{S})(X - \hat{D}\hat{S})^T\right)}{\mathrm{tr}\left(X X^T\right)}.
 ```
 
 ##### Stage 1 (Common to Both MOD and K-SVD) — Sparse Coding with Fixed $`\hat{D}`$ via `OMP.m`
@@ -500,7 +500,7 @@ Because dictionary learning recovers the columns of $`D`$ up to an arbitrary **c
 **Step 3 — Relative squared Frobenius error (`lines 88–89`):** Using $`\|A\|_F^2 = \mathrm{tr}(A^T A)`$, compute:
 
 ```math
-E = \frac{\|\Delta\|_F^2}{\|S\|_F^2} = \frac{\mathrm{tr}\!\left(\Delta^T \Delta\right)}{\mathrm{tr}\!\left(S^T S\right)}.
+E = \frac{\|\Delta\|_F^2}{\|S\|_F^2} = \frac{\mathrm{tr}\left(\Delta^T \Delta\right)}{\mathrm{tr}\left(S^T S\right)}.
 ```
 
 In the Persian report (Pages 11–12), this yields **$`E_{\mathrm{MOD}} = 0.47698`$** and **$`E_{\mathrm{KSVD}} = 0.32125`$**, confirming that K-SVD achieves a lower source estimation error than MOD.
@@ -527,7 +527,7 @@ The table below summarizes the recovered sparse vectors and relative errors acro
 
 | Part & Frame Dimension | Construction Method | Mutual Coherence $`\mu(D)`$ Formula / Result | Key Values & Observations |
 | --- | --- | --- | --- |
-| **Part 1** — $`2 \times N`$ Frame in $`\mathbb{R}^2`$ ($`N = 2, \dots, 35`$) | Deterministic uniform angles $`\varphi_k = \frac{(k-1)\pi}{N} \in [0, \pi)`$ | $`\mu\left(D_{2 \times N}\right) = \cos\!\left(\dfrac{\pi}{N}\right)`$ | $`\mu(D) = 0`$ ($`N=2`$), $`0.5000`$ ($`N=3`$), $`0.7071`$ ($`N=4`$), $`0.9239`$ ($`N=8`$), $`0.9511`$ ($`N=10`$), $`0.9960`$ ($`N=35`$) (Figure 2.1). |
+| **Part 1** — $`2 \times N`$ Frame in $`\mathbb{R}^2`$ ($`N = 2, \dots, 35`$) | Deterministic uniform angles $`\varphi_k = \frac{(k-1)\pi}{N} \in [0, \pi)`$ | $`\mu\left(D_{2 \times N}\right) = \cos\left(\dfrac{\pi}{N}\right)`$ | $`\mu(D) = 0`$ ($`N=2`$), $`0.5000`$ ($`N=3`$), $`0.7071`$ ($`N=4`$), $`0.9239`$ ($`N=8`$), $`0.9511`$ ($`N=10`$), $`0.9960`$ ($`N=35`$) (Figure 2.1). |
 | **Part 2** — $`3 \times 10`$ Frame in $`\mathbb{R}^3`$ ($`N = 10`$) | Stochastic iterative random column replacement ($`50\,000`$ outer iterations $`\times 10`$ columns) | $`\mu\left(D_{3 \times 10}\right) = \mathbf{0.6947}`$ (reported run) | Increasing dimension from $`2\text{D}`$ to $`3\text{D}`$ at $`N=10`$ lowers $`\mu(D)`$ from $`\approx 0.95`$ to $`\mathbf{0.6947}`$ (Figure 2.2). |
 
 ### 5.3 Section 3 — Summary of MOD and K-SVD Dictionary Learning Results (`Section3.m`)
