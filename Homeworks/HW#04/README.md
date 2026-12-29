@@ -1,10 +1,10 @@
 # Homework 4: Non-Stationary Blind Source Separation via Joint Diagonalization (GEVD & Alternating Minimization) and Temporally Correlated BSS via Time-Lagged GEVD
 
-**Course:** Blind Source Separation
-**Instructor:** Dr. Saeed Akhavan
-**Author:** Arman Majidi
-**Student ID:** 810100205
-**University:** University of Tehran
+**Course:** Blind Source Separation  
+**Instructor:** Dr. Saeed Akhavan  
+**Author:** Arman Majidi  
+**Student ID:** 810100205  
+**University:** University of Tehran  
 **Semester:** Spring 2024-2025
 
 ## 1. Overview & Assignment Structure
