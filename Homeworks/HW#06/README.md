@@ -1,10 +1,10 @@
 # Homework 6: Noisy Sparse Signal Recovery (BP, MP, and LASSO via Coordinate Descent), Low-Coherence Frame Design, and Dictionary Learning via MOD & K-SVD
 
-**Course:** Blind Source Separation
-**Instructor:** Dr. Saeed Akhavan
-**Author:** Arman Majidi
-**Student ID:** 810100205
-**University:** University of Tehran
+**Course:** Blind Source Separation  
+**Instructor:** Dr. Saeed Akhavan  
+**Author:** Arman Majidi  
+**Student ID:** 810100205  
+**University:** University of Tehran  
 **Semester:** Spring 2024-2025
 
 ## 1. Overview & Assignment Structure
