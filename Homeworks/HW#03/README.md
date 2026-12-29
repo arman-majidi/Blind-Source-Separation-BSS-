@@ -204,7 +204,7 @@ For each training trial $`t \in \{1, 2, \dots, 60\}`$ of class $`i \in \{1, 2\}`
 ```math
 Z_t^{(i)} = W_{\mathrm{imp}}^T X_t^{(i)} \in \mathbb{R}^{14 \times 256},
 \qquad
-x_k^{(i)}(t) = \mathrm{Var}\!\left(Z_t^{(i)}(k, :)\right), \quad k = 1, \dots, 14.
+x_k^{(i)}(t) = \mathrm{Var}\left(Z_t^{(i)}(k, :)\right), \quad k = 1, \dots, 14.
 ```
 
 From the $`N_1 = N_2 = 60`$ training feature vectors $`\left\{x^{(i)}(t)\right\}_{t=1}^{60}`$ of each class, we compute the $`14 \times 1`$ class sample means $`\mu_1, \mu_2`$ and the $`14 \times 14`$ within-class sample covariance matrices $`\Sigma_1, \Sigma_2`$:
@@ -236,7 +236,7 @@ Maximizing $`J_{\mathrm{LDA}}(w)`$ is equivalent to the Generalized Eigenvalue D
 ```math
 S_B w = \lambda S_W w
 \quad \Longleftrightarrow \quad
-\mathrm{GEVD}\!\left((\mu_1 - \mu_2)(\mu_1 - \mu_2)^T,\, \Sigma_1 + \Sigma_2\right).
+\mathrm{GEVD}\left((\mu_1 - \mu_2)(\mu_1 - \mu_2)^T,\, \Sigma_1 + \Sigma_2\right).
 ```
 
 Because $`S_B = (\mu_1 - \mu_2)(\mu_1 - \mu_2)^T`$ is an outer product of a single vector with itself, $`\mathrm{rank}(S_B) = 1`$, so only the first generalized eigenvalue is non-zero ($`\lambda_1 = 3.7805`$) and the remaining $`13`$ eigenvalues are zero up to numerical precision (Page 3 of the report):
@@ -441,8 +441,8 @@ All results in Section 1 are **completely deterministic** because the dataset `h
 | Problem Part & Quantity | Mathematical Expression | MATLAB Expression (`Section1.m`) | Exact Numerical Result / Observation |
 | --- | --- | --- | --- |
 | Part 1 — Extreme CSP Eigenvalues | $`R_x^{(1)} w_k = \lambda_k R_x^{(2)} w_k`$ | `[U, D] = eig(Rx_1, Rx_2)` (sorted descending) | $`\lambda_1 = 2.2494,\ \lambda_2 = 1.4902,\ \lambda_3 = 1.3556,\ \dots,\ \lambda_{29} = 0.3085,\ \lambda_{30} = 0.3010`$ |
-| Part 1 — Trial 49 Variance with 1st Filter ($`W_{\mathrm{csp}}(:, 1)`$) | $`\mathrm{Var}\!\left(W_{\mathrm{csp}}(:, 1)^T X_{49}^{(r)}\right)`$ | `var(W1_exp49_r1)` and `var(W2_exp49_r1)` | Class 1: $`\mathbf{1.406656}`$ vs. Class 2: $`\mathbf{0.868848}`$ (higher variance for Class 1) |
-| Part 1 — Trial 49 Variance with 30th Filter ($`W_{\mathrm{csp}}(:, 30)`$) | $`\mathrm{Var}\!\left(W_{\mathrm{csp}}(:, 30)^T X_{49}^{(r)}\right)`$ | `var(W1_exp49_r30)` and `var(W2_exp49_r30)` | Class 1: $`\mathbf{1.008859}`$ vs. Class 2: $`\mathbf{7.579428}`$ (higher variance for Class 2) |
+| Part 1 — Trial 49 Variance with 1st Filter ($`W_{\mathrm{csp}}(:, 1)`$) | $`\mathrm{Var}\left(W_{\mathrm{csp}}(:, 1)^T X_{49}^{(r)}\right)`$ | `var(W1_exp49_r1)` and `var(W2_exp49_r1)` | Class 1: $`\mathbf{1.406656}`$ vs. Class 2: $`\mathbf{0.868848}`$ (higher variance for Class 1) |
+| Part 1 — Trial 49 Variance with 30th Filter ($`W_{\mathrm{csp}}(:, 30)`$) | $`\mathrm{Var}\left(W_{\mathrm{csp}}(:, 30)^T X_{49}^{(r)}\right)`$ | `var(W1_exp49_r30)` and `var(W2_exp49_r30)` | Class 1: $`\mathbf{1.008859}`$ vs. Class 2: $`\mathbf{7.579428}`$ (higher variance for Class 2) |
 | Part 2 — Dominant Channels in 1st Filter | $`\arg\max_m \lvert W_{\mathrm{csp}}(m, 1) \rvert`$ | `stem(abs(W_csp(:, 1)))` | **Channel 8** ($`0.511170`$) and **Channel 12** ($`0.364258`$) |
 | Part 2 — Dominant Channels in 30th Filter | $`\arg\max_m \lvert W_{\mathrm{csp}}(m, 30) \rvert`$ | `stem(abs(W_csp(:, 30)))` | **Channel 7** ($`0.728248`$) and **Channel 11** ($`0.468695`$) |
 | Part 3 — LDA Generalized Eigenvalues | $`\mathrm{GEVD}(S_B, S_W)`$ | `eig((mu_1-mu_2)*(mu_1-mu_2).', sigma_1+sigma_2)` | $`\lambda_1 = \mathbf{3.7805}`$, $`\lambda_2 \approx \dots \approx \lambda_{14} \approx 0`$ ($`\mathrm{rank}(S_B) = 1`$) |
