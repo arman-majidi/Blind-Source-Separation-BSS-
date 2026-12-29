@@ -1,10 +1,10 @@
 # Homework 8: Blind Source Separation via Mutual Information (KL Divergence) Minimization and Polynomial Score Function Estimation
 
-**Course:** Blind Source Separation
-**Instructor:** Dr. Saeed Akhavan
-**Author:** Arman Majidi
-**Student ID:** 810100205
-**University:** University of Tehran
+**Course:** Blind Source Separation  
+**Instructor:** Dr. Saeed Akhavan  
+**Author:** Arman Majidi  
+**Student ID:** 810100205  
+**University:** University of Tehran  
 **Semester:** Spring 2024-2025
 
 ## 1. Overview & Assignment Structure
