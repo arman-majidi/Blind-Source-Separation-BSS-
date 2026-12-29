@@ -1,10 +1,10 @@
 # Homework 9: Independent Component Analysis (ICA) via Mutual Information Minimization — Deflationary Orthonormal Separation after Spatial Whitening and Equivariant Relative-Gradient Separation
 
-**Course:** Blind Source Separation
-**Instructor:** Dr. Saeed Akhavan
-**Author:** Arman Majidi
-**Student ID:** 810100205
-**University:** University of Tehran
+**Course:** Blind Source Separation  
+**Instructor:** Dr. Saeed Akhavan  
+**Author:** Arman Majidi  
+**Student ID:** 810100205  
+**University:** University of Tehran  
 **Semester:** Spring 2024-2025
 
 ## 1. Overview & Assignment Structure
