@@ -1,10 +1,10 @@
 # Homework 9: Independent Component Analysis (ICA) via Mutual Information Minimization — Deflationary Orthonormal Separation after Spatial Whitening and Equivariant Relative-Gradient Separation
 
-**Course:** Blind Source Separation  
-**Instructor:** Dr. Saeed Akhavan  
-**Author:** Arman Majidi  
-**Student ID:** 810100205  
-**University:** University of Tehran  
+**Course:** Blind Source Separation
+**Instructor:** Dr. Saeed Akhavan
+**Author:** Arman Majidi
+**Student ID:** 810100205
+**University:** University of Tehran
 **Semester:** Spring 2024-2025
 
 ## 1. Overview & Assignment Structure
@@ -52,7 +52,7 @@ A = \frac{1}{\sqrt{14}} \begin{bmatrix}
 ```
 
 - **Source Matrix (`S`):** A $`3 \times 1001`$ matrix ($`M = 3`$ sources, $`T = 1001`$ time samples) containing three zero-mean, unit-energy deterministic/periodic waveforms ($`\|s_m\|_2 = 1`$ for $`m = 1, 2, 3`$, so $`\|S\|_F^2 = 3`$): a sinusoidal wave $`s_1(t)`$, a triangular wave $`s_2(t)`$, and a spiky pulse train $`s_3(t)`$.
-- **Additive Noise Matrix (`Noise`):** A $`3 \times 1001`$ zero-mean Gaussian noise matrix with $`\|\mathrm{Noise}\|_F^2 \approx 0.01914`$, corresponding to an input signal-to-noise ratio of $`\mathrm{SNR} = 10\log_{10}\!\left(\|A S\|_F^2 / \|\mathrm{Noise}\|_F^2\right) \approx 22.11\ \mathrm{dB}`$.
+- **Additive Noise Matrix (`Noise`):** A $`3 \times 1001`$ zero-mean Gaussian noise matrix with $`\|\mathrm{Noise}\|_F^2 \approx 0.01914`$, corresponding to an input signal-to-noise ratio of $`\mathrm{SNR} = 10\log_{10}\left(\|A S\|_F^2 / \|\mathrm{Noise}\|_F^2\right) \approx 22.11\ \mathrm{dB}`$.
 
 First, construct the noisy observation matrix $`X`$ via
 
@@ -116,7 +116,7 @@ To make the separated components $`Y = [y_1, \dots, y_M]^T = B Z`$ mutually inde
 
 ```math
 \begin{aligned}
-D_{\mathrm{KL}}\!\left(p_Y(y) \,\Big\|\, \prod_{m=1}^M p_{Y_m}(y_m)\right)
+D_{\mathrm{KL}}\left(p_Y(y) \,\Big\|\, \prod_{m=1}^M p_{Y_m}(y_m)\right)
 &= -H(Y) + \sum_{m=1}^M H(y_m) \\
 &= -H(Z) - \log|\det(B)| + \sum_{m=1}^M H(y_m).
 \end{aligned}
@@ -148,19 +148,19 @@ K(y) = \begin{bmatrix} 1 \\ y \\ y^2 \\ y^3 \\ y^4 \\ y^5 \end{bmatrix} \in \mat
 K'(y) = \frac{dK(y)}{dy} = \begin{bmatrix} 0 \\ 1 \\ 2y \\ 3y^2 \\ 4y^3 \\ 5y^4 \end{bmatrix} \in \mathbb{R}^{6 \times 1}.
 ```
 
-Minimizing the Mean Square Error $`\mathbb{E}\!\left\{\left(\psi_Y(y) - \theta^T K(y)\right)^2\right\}`$ and using integration by parts ($`\mathbb{E}\{\psi_Y(y) K(y)\} = \mathbb{E}\{K'(y)\}`$ under vanishing boundary tails) yields the quadratic cost in $`\theta`$:
+Minimizing the Mean Square Error $`\mathbb{E}\left\{\left(\psi_Y(y) - \theta^T K(y)\right)^2\right\}`$ and using integration by parts ($`\mathbb{E}\{\psi_Y(y) K(y)\} = \mathbb{E}\{K'(y)\}`$ under vanishing boundary tails) yields the quadratic cost in $`\theta`$:
 
 ```math
 \begin{aligned}
-g(\theta) &= \mathbb{E}\!\left\{\theta^T K(y) K(y)^T \theta\right\} - 2\,\mathbb{E}\!\left\{\theta^T K'(y)\right\}, \\
-\frac{\partial g}{\partial \theta} &= 2\,\mathbb{E}\!\left\{K(y) K(y)^T\right\} \theta - 2\,\mathbb{E}\!\left\{K'(y)\right\} = 0.
+g(\theta) &= \mathbb{E}\left\{\theta^T K(y) K(y)^T \theta\right\} - 2\,\mathbb{E}\left\{\theta^T K'(y)\right\}, \\
+\frac{\partial g}{\partial \theta} &= 2\,\mathbb{E}\left\{K(y) K(y)^T\right\} \theta - 2\,\mathbb{E}\left\{K'(y)\right\} = 0.
 \end{aligned}
 ```
 
 Solving for the optimal parameter vector $`\hat{\theta}`$ gives the closed-form estimator implemented in `Section1.m` (lines 80–81):
 
 ```math
-\hat{\theta} = \left(\mathbb{E}\!\left\{K(y) K(y)^T\right\}\right)^{-1} \mathbb{E}\!\left\{K'(y)\right\}
+\hat{\theta} = \left(\mathbb{E}\left\{K(y) K(y)^T\right\}\right)^{-1} \mathbb{E}\left\{K'(y)\right\}
 \approx \left(\frac{1}{T} K_y K_y^T\right)^{-1} \left(\frac{1}{T} \sum_{t=1}^T K'(y(t))\right),
 \qquad
 \hat{\psi}_Y(y) = \hat{\theta}^T K(y).
@@ -171,7 +171,7 @@ Solving for the optimal parameter vector $`\hat{\theta}`$ gives the closed-form 
 For the $`m`$-th row $`b_m^T`$ of $`B`$ (represented as a column vector $`b_m = B(m, :)^T \in \mathbb{R}^{M \times 1}`$), the gradient of $`H(y_m)`$ with respect to $`b_m^T`$ is
 
 ```math
-\frac{\partial f}{\partial b_m^T} = \mathbb{E}\!\left\{\psi_{Y_m}(y_m)\, z^T\right\} \approx \frac{1}{T} \hat{\psi}_{Y_m}(y_m) Z^T \in \mathbb{R}^{1 \times M}.
+\frac{\partial f}{\partial b_m^T} = \mathbb{E}\left\{\psi_{Y_m}(y_m)\, z^T\right\} \approx \frac{1}{T} \hat{\psi}_{Y_m}(y_m) Z^T \in \mathbb{R}^{1 \times M}.
 ```
 
 In the **deflationary scheme** (`Section1.m` lines 74–89), the rows $`m = 1, 2, \dots, M`$ are optimized sequentially over `iterNum = 500` iterations with step size $`\mu = 0.2`$. At each iteration for row $`m`$:
@@ -217,7 +217,7 @@ f(B) = -H(Y) + \sum_{m=1}^M H(y_m) = -H(X) - \log|\det(B)| + \sum_{m=1}^M H(y_m)
 The standard Euclidean gradient of $`f(B)`$ with respect to $`B`$ is
 
 ```math
-\frac{\partial f}{\partial B} = \mathbb{E}\!\left\{\psi_Y(Y) X^T\right\} - B^{-T}.
+\frac{\partial f}{\partial B} = \mathbb{E}\left\{\psi_Y(Y) X^T\right\} - B^{-T}.
 ```
 
 #### Step 2 — Serial Update Rule and Relative / Natural Gradient
@@ -225,8 +225,8 @@ The standard Euclidean gradient of $`f(B)`$ with respect to $`B`$ is
 Right-multiplying the standard gradient by $`B^T B`$ (or equivalently performing a first-order Taylor expansion under a relative serial perturbation $`B^{(k+1)} = (I - \mu D) B^{(k)}`$ in terms of the combined system matrix $`C = B A`$, as noted on Page 11 of the report) yields the **equivariant natural/relative gradient update**:
 
 ```math
-\left(\mathbb{E}\!\left\{\psi_Y(Y) X^T\right\} - B^{-T}\right) B^T B
-= \left(\mathbb{E}\!\left\{\psi_Y(Y) Y^T\right\} - I_M\right) B
+\left(\mathbb{E}\left\{\psi_Y(Y) X^T\right\} - B^{-T}\right) B^T B
+= \left(\mathbb{E}\left\{\psi_Y(Y) Y^T\right\} - I_M\right) B
 = D B,
 ```
 
@@ -235,14 +235,14 @@ where the matrix $`D \in \mathbb{R}^{M \times M}`$ depends **only on the separat
 - **Off-diagonal entries ($`i \neq j`$):** Measure non-linear cross-correlation between distinct outputs $`y_i`$ and $`y_j`$:
 
 ```math
-D_{i,j} = \mathbb{E}\!\left\{\psi_{Y_i}(y_i)\, y_j\right\} \approx \frac{1}{T} \hat{\psi}_{Y_i}(y_i) y_j^T, \qquad i \neq j.
+D_{i,j} = \mathbb{E}\left\{\psi_{Y_i}(y_i)\, y_j\right\} \approx \frac{1}{T} \hat{\psi}_{Y_i}(y_i) y_j^T, \qquad i \neq j.
 ```
 
 - **Diagonal entries ($`i = j`$):** In the unconstrained equivariant formulation (written on Page 6 of the report), the diagonal entries regulate output variance to unity via $`D_{i,i} = 1 - \mathbb{E}\{y_i^2\}`$ (or $`\mathbb{E}\{\psi_{Y_i}(y_i) y_i\} - 1`$), eliminating the need for explicit row normalization. In `Section2.m` (lines 28–32), an equivalent unit-row-norm projection variant is implemented by zeroing out the diagonal of $`D`$ (`D = D - diag(diag(D))`) and explicitly normalizing the rows of $`B`$ to unit Euclidean norm at each step (`B = B ./ vecnorm(B, 2, 2)`):
 
 ```math
 \begin{aligned}
-D &= \frac{1}{T} \hat{\Psi}_Y(Y) Y^T - \mathrm{diag}\!\left(\mathrm{diag}\!\left(\frac{1}{T} \hat{\Psi}_Y(Y) Y^T\right)\right), \\
+D &= \frac{1}{T} \hat{\Psi}_Y(Y) Y^T - \mathrm{diag}\left(\mathrm{diag}\left(\frac{1}{T} \hat{\Psi}_Y(Y) Y^T\right)\right), \\
 \frac{\partial f}{\partial B} &= D B, \\
 B^{(k+1)} &= B^{(k)} - \mu D B^{(k)}, \qquad B^{(k+1)}(i, :) \leftarrow \frac{B^{(k+1)}(i, :)}{\left\|B^{(k+1)}(i, :)\right\|_2},
 \end{aligned}
