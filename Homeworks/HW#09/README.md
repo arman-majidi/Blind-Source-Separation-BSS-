@@ -96,7 +96,7 @@ Provide an empirical and comparative analysis of the **three KLD-based ICA metho
 
 #### Step 1 — Spatial Whitening of the Observations
 
-Given the noisy observation matrix $`X \in \mathbb{R}^{M \times T}`$ ($`M = 3`$, $`T = 1001`$), `Section1.m` (lines 51–56) forms the unnormalized sample correlation matrix $`R_X = X X^T \in \mathbb{R}^{3 \times 3}`$, computes its eigenvalue decomposition $`R_X = U D U^T`$ with eigenvalues sorted in descending order ($`\lambda_1 = 1.8552`$, $`\lambda_2 = 1.2133`$, $`\lambda_3 = 0.0514`$), and applies the spatial whitening transformation $`W = D^{-1/2} U^T`$:
+Given the noisy observation matrix $`X \in \mathbb{R}^{M \times T}`$ ($`M = 3`$, $`T = 1001`$), `Section1.m` (lines 60–65) forms the unnormalized sample correlation matrix $`R_X = X X^T \in \mathbb{R}^{3 \times 3}`$, computes its eigenvalue decomposition $`R_X = U D U^T`$ with eigenvalues sorted in descending order ($`\lambda_1 = 1.8552`$, $`\lambda_2 = 1.2133`$, $`\lambda_3 = 0.0514`$), and applies the spatial whitening transformation $`W = D^{-1/2} U^T`$:
 
 ```math
 Z = W X = D^{-1/2} U^T X \in \mathbb{R}^{3 \times 1001},
@@ -157,7 +157,7 @@ g(\theta) &= \mathbb{E}\!\left\{\theta^T K(y) K(y)^T \theta\right\} - 2\,\mathbb
 \end{aligned}
 ```
 
-Solving for the optimal parameter vector $`\hat{\theta}`$ gives the closed-form estimator implemented in `Section1.m` (lines 65–66):
+Solving for the optimal parameter vector $`\hat{\theta}`$ gives the closed-form estimator implemented in `Section1.m` (lines 80–81):
 
 ```math
 \hat{\theta} = \left(\mathbb{E}\!\left\{K(y) K(y)^T\right\}\right)^{-1} \mathbb{E}\!\left\{K'(y)\right\}
@@ -174,35 +174,35 @@ For the $`m`$-th row $`b_m^T`$ of $`B`$ (represented as a column vector $`b_m = 
 \frac{\partial f}{\partial b_m^T} = \mathbb{E}\!\left\{\psi_{Y_m}(y_m)\, z^T\right\} \approx \frac{1}{T} \hat{\psi}_{Y_m}(y_m) Z^T \in \mathbb{R}^{1 \times M}.
 ```
 
-In the **deflationary scheme** (`Section1.m` lines 60–73), the rows $`m = 1, 2, \dots, M`$ are optimized sequentially over `iterNum = 500` iterations with step size $`\mu = 0.2`$. At each iteration for row $`m`$:
+In the **deflationary scheme** (`Section1.m` lines 74–89), the rows $`m = 1, 2, \dots, M`$ are optimized sequentially over `iterNum = 500` iterations with step size $`\mu = 0.2`$. At each iteration for row $`m`$:
 
-1. **Gradient descent step:**
+**Substep 1 — Gradient descent step:**
 
 ```math
 b_m \leftarrow b_m - \mu \left(\frac{\partial f}{\partial b_m^T}\right)^T.
 ```
 
-2. **Gram-Schmidt orthogonal projection onto the subspace orthogonal to previously found rows $`b_1, \dots, b_{m-1}`$:** Let $`B_{1:m-1} = B(1:m-1, :) \in \mathbb{R}^{(m-1) \times M}`$ denote the matrix of already-converged orthonormal rows. To prevent $`b_m`$ from converging to any previously extracted source, $`b_m`$ is projected onto the orthogonal complement of $`\mathrm{row}(B_{1:m-1})`$:
+**Substep 2 — Gram-Schmidt orthogonal projection onto the subspace orthogonal to previously found rows $`b_1, \dots, b_{m-1}`$:** Let $`B_{1:m-1} = B(1:m-1, :) \in \mathbb{R}^{(m-1) \times M}`$ denote the matrix of already-converged orthonormal rows. To prevent $`b_m`$ from converging to any previously extracted source, $`b_m`$ is projected onto the orthogonal complement of $`\mathrm{row}(B_{1:m-1})`$:
 
 ```math
 b_m \leftarrow \left(I_M - B_{1:m-1}^T B_{1:m-1}\right) b_m.
 ```
 
-3. **Unit-norm normalization:**
+**Substep 3 — Unit-norm normalization:**
 
 ```math
 b_m \leftarrow \frac{b_m}{\|b_m\|_F}.
 ```
 
-#### Step 5 — Permutation/Scale Alignment and Error Metric (`Section1.m` lines 74–87)
+#### Step 5 — Permutation/Scale Alignment and Error Metric (`Section1.m` lines 90–103)
 
-Once $`B`$ is obtained, the overall transformation from the true sources $`S`$ to the whitened-domain outputs is the $`3 \times 3`$ composite product (`Section1.m` line 87):
+Once $`B`$ is obtained, the overall transformation from the true sources $`S`$ to the whitened-domain outputs is the $`3 \times 3`$ composite product (`Section1.m` line 103):
 
 ```math
 \mathrm{permutation\_matrix} = B \left(D^{-1/2} U^T\right) A.
 ```
 
-To resolve permutation, sign, and scaling ambiguities before computing the reconstruction error $`E`$ (`Section1.m` lines 74–84), each estimated row in `S_hatt` is matched greedily to the true source row $`S(\mathrm{ind}, :)`$ with maximum absolute inner product $`|\mathrm{corr}| = |\hat{s}_i S^T|`$, multiplied by $`\mathrm{sign}(\mathrm{corr}(\mathrm{ind}))`$ to fix sign ambiguity, and rescaled to match the exact Frobenius ($`\ell_2`$) norm of the true source.
+To resolve permutation, sign, and scaling ambiguities before computing the reconstruction error $`E`$ (`Section1.m` lines 90–100), each estimated row in `S_hatt` is matched greedily to the true source row $`S(\mathrm{ind}, :)`$ with maximum absolute inner product $`|\mathrm{corr}| = |\hat{s}_i S^T|`$, multiplied by $`\mathrm{sign}(\mathrm{corr}(\mathrm{ind}))`$ to fix sign ambiguity, and rescaled to match the exact Frobenius ($`\ell_2`$) norm of the true source.
 
 ### 4.2 Section 2: Equivariant (Relative / Natural Gradient) ICA (`Section2.m`)
 
@@ -238,7 +238,7 @@ where the matrix $`D \in \mathbb{R}^{M \times M}`$ depends **only on the separat
 D_{i,j} = \mathbb{E}\!\left\{\psi_{Y_i}(y_i)\, y_j\right\} \approx \frac{1}{T} \hat{\psi}_{Y_i}(y_i) y_j^T, \qquad i \neq j.
 ```
 
-- **Diagonal entries ($`i = j`$):** In the unconstrained equivariant formulation (written on Page 6 of the report), the diagonal entries regulate output variance to unity via $`D_{i,i} = 1 - \mathbb{E}\{y_i^2\}`$ (or $`\mathbb{E}\{\psi_{Y_i}(y_i) y_i\} - 1`$), eliminating the need for explicit row normalization. In `Section2.m` (lines 28–31), an equivalent unit-row-norm projection variant is implemented by zeroing out the diagonal of $`D`$ (`D = D - diag(diag(D))`) and explicitly normalizing the rows of $`B`$ to unit Euclidean norm at each step (`B = B ./ vecnorm(B, 2, 2)`):
+- **Diagonal entries ($`i = j`$):** In the unconstrained equivariant formulation (written on Page 6 of the report), the diagonal entries regulate output variance to unity via $`D_{i,i} = 1 - \mathbb{E}\{y_i^2\}`$ (or $`\mathbb{E}\{\psi_{Y_i}(y_i) y_i\} - 1`$), eliminating the need for explicit row normalization. In `Section2.m` (lines 28–32), an equivalent unit-row-norm projection variant is implemented by zeroing out the diagonal of $`D`$ (`D = D - diag(diag(D))`) and explicitly normalizing the rows of $`B`$ to unit Euclidean norm at each step (`B = B ./ vecnorm(B, 2, 2)`):
 
 ```math
 \begin{aligned}
@@ -326,17 +326,17 @@ The table below summarizes the quantitative and qualitative comparison reported 
 | Gradient update expression | $`\frac{1}{T}\hat{\Psi}_Y(Y) X^T - B^{-T}`$ | $`\frac{1}{T}\hat{\psi}_{Y_m}(y_m) Z^T`$ (row-wise) | $`D B`$ where $`D_{i,j} = \frac{1}{T}\hat{\psi}_{Y_i}(y_i) y_j^T`$ ($`i \neq j`$) |
 | Constraint enforcement | Row $`\ell_2`$-normalization | Gram-Schmidt projection + unit norm | Off-diagonal $`D`$ + row $`\ell_2`$-normalization |
 | Matrix inversion per step | Yes ($`B^{-T}`$ every iteration) | Only $`6 \times 6`$ polynomial MSE system | Only $`6 \times 6`$ polynomial MSE system |
-| Reported Error $`E = \|\hat{S}-S\|_F^2 / \|S\|_F^2`$ | High (highest among the three) | $`0.17911`$ (moderate) | $`\mathbf{0.08237}`$ (**best separation quality**) |
+| Reported Error $`E = \Vert\hat{S}-S\Vert_F^2 / \Vert S\Vert_F^2`$ | High (highest among the three) | $`0.17911`$ (moderate) | $`\mathbf{0.08237}`$ (**best separation quality**) |
 | Execution Time (`tic`/`toc`, 500 iters) | $`1.089326\ \mathrm{s}`$ (slowest) | $`\mathbf{0.818347\ \mathrm{s}}`$ (**fastest runtime**) | $`0.918447\ \mathrm{s}`$ (intermediate) |
 | Iterations to reach steady state | $`\sim 100\text{–}150`$ iterations (Figure 3.1) | $`\sim 25\text{–}30`$ iterations (Figure 3.2, plateaus at $`\approx 1.73`$) | $`\sim 350\text{–}400`$ iterations (Figure 3.3, converges to $`0`$) |
 
 ### 5.4 Notes on the Submitted Solutions / Implementation Notes
 
-- **Why `score_func` in `Section1.m` Plateaus Around $`\sqrt{3} \approx 1.732`$ and Row 3 Shows Leakage (Lines 62–72):**
-  1. **Fixed channel index `y = Y(1, :)` on line 63:** Inside the outer loop `for row = 1:size(B, 1)` and inner loop `for iter = 1:iterNum`, line 63 writes `y = Y(1, :);` instead of `y = Y(row, :);`. Consequently, for `row = 2` and `row = 3`, the score function $`\hat{\psi}_Y(y)`$ and gradient `df_B` are still computed using the first separated signal `Y(1, :)` rather than the active row `Y(row, :)`, which leaves the third row imperfectly separated after Gram-Schmidt orthogonalization against rows 1 and 2.
+- **Why `score_func` in `Section1.m` Plateaus Around $`\sqrt{3} \approx 1.732`$ and Row 3 Shows Leakage (Lines 76–88):**
+  1. **Fixed channel index `y = Y(1, :)` on line 78:** Inside the outer loop `for row = 1:size(B, 1)` and inner loop `for iter = 1:iterNum`, line 78 writes `y = Y(1, :);` instead of `y = Y(row, :);`. Consequently, for `row = 2` and `row = 3`, the score function $`\hat{\psi}_Y(y)`$ and gradient `df_B` are still computed using the first separated signal `Y(1, :)` rather than the active row `Y(row, :)`, which leaves the third row imperfectly separated after Gram-Schmidt orthogonalization against rows 1 and 2.
   2. **Unconstrained gradient norm vs. projected Riemannian gradient norm:** Even for `row = 1` (and for all rows when `y = Y(row, :)` is used), at a stationary point on the unit sphere $`\|b_m\|_2 = 1`$, the unconstrained gradient $`\frac{\partial f}{\partial b_m} = \mathbb{E}\{\psi_{Y_m}(y_m) z\}`$ is **collinear with $`b_m`$** rather than zero: by integration by parts, its projection onto $`b_m`$ is $`b_m^T \mathbb{E}\{\psi_{Y_m}(y_m) z\} = \mathbb{E}\{\psi_{Y_m}(y_m) y_m\} = 1`$. Therefore, $`\|\frac{\partial f}{\partial b_m}\|_2 \approx 1`$ for each of the $`M = 3`$ rows, so the combined Euclidean norm $`\sqrt{1^2 + 1^2 + 1^2} = \sqrt{3} \approx 1.732`$ naturally converges to $`\approx 1.732`$ rather than $`0`$ (whereas in `Section2.m`, subtracting `diag(diag(D))` removes the radial component $`\mathbb{E}\{\psi_{Y_i}(y_i) y_i\}`$ before computing `norm(df_B, "fro")`, so `score_func` in Section 2 converges to $`0`$).
-- **Reconstruction Line `S_hat = B * X` vs. `S_hat = B * Z` in `Section1.m` (Line 74):** On line 74 of `Section1.m`, the unaligned separated signals are computed as `S_hat = B * X;` instead of applying the full whitened separating matrix $`B_{\mathrm{total}} = B D^{-1/2} U^T`$ (`S_hat = B * Z;`), whereas line 87 correctly includes the whitening factor when evaluating `permutation_matrix = B * (D^(-1/2) * U.') * A;`. Replacing `y = Y(1, :)` with `y = Y(row, :)` on line 63 and `S_hat = B * X` with `S_hat = B * Z` on line 74 reduces the Deflation ICA error $`E`$ from $`\sim 0.18`$ to $`\sim 0.011`$.
-- **Source Norm Scaling Index in the Ambiguity Removal Loop (`Section1.m` line 83 & `Section2.m` line 40):** Inside the greedy correlation matching loop `for i = 1:size(B, 1)`, line 83 of `Section1.m` (and line 40 of `Section2.m`) rescales the matched row via `S_hat(ind, :) = S_hat(ind, :) * norm(S(i, :), "fro") ./ norm(S_hat(ind, :), "fro");` using `norm(S(i, :))` instead of `norm(S(ind, :))`. Because all three ground-truth sources in `hw9.mat` have identical unit norm ($`\|S(1, :)\|_2 = \|S(2, :)\|_2 = \|S(3, :)\|_2 = 1`$), `norm(S(i, :))` and `norm(S(ind, :))` are both identically equal to $`1`$, so this indexing difference has zero numerical impact.
+- **Reconstruction Line `S_hat = B * X` vs. `S_hat = B * Z` in `Section1.m` (Line 90):** On line 90 of `Section1.m`, the unaligned separated signals are computed as `S_hat = B * X;` instead of applying the full whitened separating matrix $`B_{\mathrm{total}} = B D^{-1/2} U^T`$ (`S_hat = B * Z;`), whereas line 103 correctly includes the whitening factor when evaluating `permutation_matrix = B * (D^(-1/2) * U.') * A;`. Replacing `y = Y(1, :)` with `y = Y(row, :)` on line 78 and `S_hat = B * X` with `S_hat = B * Z` on line 90 reduces the Deflation ICA error $`E`$ from $`\sim 0.18`$ to $`\sim 0.011`$.
+- **Source Norm Scaling Index in the Ambiguity Removal Loop (`Section1.m` line 99 & `Section2.m` line 42):** Inside the greedy correlation matching loop `for i = 1:size(B, 1)`, line 99 of `Section1.m` (and line 42 of `Section2.m`) rescales the matched row via `S_hat(ind, :) = S_hat(ind, :) * norm(S(i, :), "fro") ./ norm(S_hat(ind, :), "fro");` using `norm(S(i, :))` instead of `norm(S(ind, :))`. Because all three ground-truth sources in `hw9.mat` have identical unit norm ($`\|S(1, :)\|_2 = \|S(2, :)\|_2 = \|S(3, :)\|_2 = 1`$), `norm(S(i, :))` and `norm(S(ind, :))` are both identically equal to $`1`$, so this indexing difference has zero numerical impact.
 - **Minor Typographical Slips in the Persian Report (Pages 1, 3, and 6):**
   - On **Page 1 (Introduction)**, the third sentence refers to removing permutation and scale ambiguities in "Part 3 (`قسمت 3`)" and plotting the convergence curve in "Part 3 (`قسمت 3`)"; the first reference means **Part 2 (`قسمت 2`)**.
   - On **Page 3 and Page 6**, the derivative of the MSE score-matching cost $`g(\theta) = \mathbb{E}\{\theta^T K(y) K(y)^T \theta\} - 2\mathbb{E}\{\theta^T K'(y)\}`$ is written as $`\frac{\partial g}{\partial \theta} = 2\mathbb{E}\{K(y) K^T(y)\} - 2\mathbb{E}\{K'(y)\} = 0`$ (omitting the vector $`\theta`$ after $`2\mathbb{E}\{K(y) K^T(y)\}`$ and the transpose on $`\hat{\theta}`$ in $`\hat{\psi}_Y(y) = \hat{\theta} K(y)`$), while the next step immediately writes the exact inverse formula $`\hat{\theta} = (\mathbb{E}\{K(y) K^T(y)\})^{-1} \mathbb{E}\{K'(y)\}`$ and `Psi_hat = Theta_hat.' * K_y` in code.
@@ -360,7 +360,7 @@ Section2
     2. Three-panel subplot of the noiseless mixtures $`X_{\mathrm{noNoise}} = A S`$ (Figure 1.2 in the report).
     3. Three-panel subplot of the noisy mixtures $`X = A S + \mathrm{Noise}`$ (Figure 1.3 in the report).
     4. Three-panel overlay plot comparing the Deflation ICA reconstructed sources $`\hat{s}_m(t)`$ (magenta) against the true sources $`s_m(t)`$ (black) (Figure 1.5 in the report).
-    5. Convergence plot of the gradient norm `score_func` over $`500`$ iterations (Figure 1.6 in the report; changing `iterNum = 5e2` on line 58 to `5e3` reproduces the $`5000`$-iteration plot in Figure 1.7).
+    5. Convergence plot of the gradient norm `score_func` over $`500`$ iterations (Figure 1.6 in the report; changing `iterNum = 5e2` on line 72 to `5e3` reproduces the $`5000`$-iteration plot in Figure 1.7).
   - `Section2.m` opens **2 figures**:
     1. Three-panel overlay plot comparing the Equivariant ICA reconstructed sources $`\hat{s}_m(t)`$ (magenta) against the true sources $`s_m(t)`$ (black) (Figure 2.2 in the report).
     2. Convergence plot of the relative gradient norm `score_func` over $`500`$ iterations (Figure 2.3 in the report; changing `iterNum = 5e2` on line 18 to `5e3` reproduces Figure 2.4).
