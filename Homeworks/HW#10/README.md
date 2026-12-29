@@ -104,7 +104,7 @@ Implement the second method presented in class, which performs kurtosis maximiza
 Implement the third method presented in class, which is insensitive (robust) to outlier data points, using the non-quadratic contrast function
 
 ```math
-G(y) = -\exp\!\left(-\frac{y^2}{2}\right)
+G(y) = -\exp\left(-\frac{y^2}{2}\right)
 ```
 
 and the **Gradient Projection (GP)** optimization algorithm. Report all results in the exact same format as Section 1.
@@ -114,7 +114,7 @@ and the **Gradient Projection (GP)** optimization algorithm. Report all results 
 Implement the fourth method presented in class *(labeled as item 4 on the assignment sheet with the text "روش سوم..." carried over from item 3)*, which is robust to outliers with
 
 ```math
-G(y) = -\exp\!\left(-\frac{y^2}{2}\right)
+G(y) = -\exp\left(-\frac{y^2}{2}\right)
 ```
 
 and uses the **"modified fixed-point" (final FastICA)** optimization algorithm. Report all results in the exact same format as Section 1.
@@ -206,7 +206,7 @@ S_hat = S_hat ./ norm(S_hat, "fro");
 **Step 2 — Greedy cross-correlation matching and sign/energy alignment:** For each extracted row $`\hat{s}_i^{\mathrm{raw}}`$ ($`i = 1, 2, 3`$), compute its inner-product correlation vector $`\mathbf{c}_i = \hat{s}_i^{\mathrm{raw}} S_{\mathrm{temp}}^T`$ with the remaining unmatched rows of $`S`$, find the index $`\mathrm{ind} = \arg\max_j |c_{i,j}|`$, zero out $`S_{\mathrm{temp}}(\mathrm{ind}, :)`$ so each ground-truth source is matched exactly once, multiply by $`\mathrm{sign}(c_{i, \mathrm{ind}})`$ to resolve the sign ambiguity, and rescale the row norm to match the true source energy:
 
 ```math
-\hat{S}(\mathrm{ind}, :) = \mathrm{sign}\!\left(\hat{s}_i^{\mathrm{raw}} s_{\mathrm{ind}}^T\right) \frac{\|s_i\|_2}{\|\hat{s}_i^{\mathrm{raw}}\|_2} \, \hat{s}_i^{\mathrm{raw}}.
+\hat{S}(\mathrm{ind}, :) = \mathrm{sign}(c_{i, \mathrm{ind}}) \frac{\|s_i\|_2}{\|\hat{s}_i^{\mathrm{raw}}\|_2} \, \hat{s}_i^{\mathrm{raw}}, \qquad c_{i, \mathrm{ind}} = \hat{s}_i^{\mathrm{raw}} \, s_{\mathrm{ind}}^T.
 ```
 
 *(Because all three ground-truth rows in `hw10.mat` have identical unit energy $`\|s_1\|_2 = \|s_2\|_2 = \|s_3\|_2 = 1`$, scaling by $`\|s_i\|_2`$ and $`\|s_{\mathrm{ind}}\|_2`$ are numerically identical.)*
@@ -216,19 +216,19 @@ S_hat = S_hat ./ norm(S_hat, "fro");
 For a zero-mean scalar random variable $`y = b^T Z`$, the fourth-order **kurtosis** (fourth cumulant) is defined as
 
 ```math
-\mathrm{kurt}(y) = \mathbb{E}\!\left\{y^4\right\} - 3\left(\mathbb{E}\!\left\{y^2\right\}\right)^2,
+\mathrm{kurt}(y) = \mathbb{E}\left\{y^4\right\} - 3\left(\mathbb{E}\left\{y^2\right\}\right)^2,
 ```
 
 which equals zero for any Gaussian random variable $`y \sim \mathcal{N}(0, \sigma^2)`$. To extract both sub-Gaussian ($`\mathrm{kurt}(y) < 0`$) and super-Gaussian ($`\mathrm{kurt}(y) > 0`$) sources, we maximize the absolute kurtosis score function:
 
 ```math
-H(y) = \left|\mathrm{kurt}(y)\right| = \left|\mathrm{kurt}\!\left(b^T Z\right)\right|.
+H(y) = \left|\mathrm{kurt}(y)\right| = \left|\mathrm{kurt}\left(b^T Z\right)\right|.
 ```
 
 Differentiating $`H(b^T Z) = |\mathrm{kurt}(b^T Z)|`$ with respect to $`b`$ under the unit-variance constraint $`\mathbb{E}\{y^2\} = b^T \mathbb{E}\{Z Z^T\} b = 1`$ yields the gradient direction (up to a positive constant factor $`4`$ absorbed into the step size $`\mu`$):
 
 ```math
-\frac{\partial f}{\partial b} = \mathrm{sign}\!\left(\mathrm{kurt}\!\left(b^T Z\right)\right) \left[ \mathbb{E}\!\left\{Z \left(b^T Z\right)^3\right\} - 3 b \right].
+\frac{\partial f}{\partial b} = \mathrm{sign}\left(\mathrm{kurt}\left(b^T Z\right)\right) \left[ \mathbb{E}\left\{Z \left(b^T Z\right)^3\right\} - 3 b \right].
 ```
 
 In `codes/Section1.m` (lines 73–85), the **Gradient Projection (GP)** update rule with step size $`\mu = 4`$ and $`\mathrm{iterNum} = 50\,000`$ is:
@@ -236,8 +236,8 @@ In `codes/Section1.m` (lines 73–85), the **Gradient Projection (GP)** update r
 ```math
 \begin{aligned}
 y^{(k)} &= \left(b_i^{(k)}\right)^T Z, \\
-\mathrm{kurt}\!\left(y^{(k)}\right) &= \frac{1}{T} \sum_{t=1}^{T} \left(y^{(k)}(t)\right)^4 - 3 \left(\frac{1}{T} \sum_{t=1}^{T} \left(y^{(k)}(t)\right)^2\right)^2, \\
-\tilde{b}_i^{(k+1)} &= b_i^{(k)} + \mu \, \mathrm{sign}\!\left(\mathrm{kurt}\!\left(y^{(k)}\right)\right) \left( Z \left(\left(y^{(k)}\right)^3\right)^T - 3 b_i^{(k)} \right), \\
+\mathrm{kurt}\left(y^{(k)}\right) &= \frac{1}{T} \sum_{t=1}^{T} \left(y^{(k)}(t)\right)^4 - 3 \left(\frac{1}{T} \sum_{t=1}^{T} \left(y^{(k)}(t)\right)^2\right)^2, \\
+\tilde{b}_i^{(k+1)} &= b_i^{(k)} + \mu \, \mathrm{sign}\left(\mathrm{kurt}\left(y^{(k)}\right)\right) \left( Z \left(\left(y^{(k)}\right)^3\right)^T - 3 b_i^{(k)} \right), \\
 \hat{b}_i^{(k+1)} &= \left(I_3 - \sum_{j=1}^{i-1} b_j b_j^T\right) \tilde{b}_i^{(k+1)}, \\
 b_i^{(k+1)} &= \frac{\hat{b}_i^{(k+1)}}{\left\|\hat{b}_i^{(k+1)}\right\|_2}.
 \end{aligned}
@@ -249,7 +249,7 @@ Setting the constrained stationary condition of the kurtosis objective to zero (
 
 ```math
 \begin{aligned}
-\tilde{b}_i^{(k+1)} &= \mathbb{E}\!\left\{Z \left(\left(b_i^{(k)}\right)^T Z\right)^3\right\} - 3 b_i^{(k)}, \\
+\tilde{b}_i^{(k+1)} &= \mathbb{E}\left\{Z \left(\left(b_i^{(k)}\right)^T Z\right)^3\right\} - 3 b_i^{(k)}, \\
 \hat{b}_i^{(k+1)} &= \left(I_3 - \sum_{j=1}^{i-1} b_j b_j^T\right) \tilde{b}_i^{(k+1)}, \\
 b_i^{(k+1)} &= \frac{\hat{b}_i^{(k+1)}}{\left\|\hat{b}_i^{(k+1)}\right\|_2}.
 \end{aligned}
@@ -262,31 +262,31 @@ In `codes/Section2.m` (lines 25–41), the stopping condition is written as `whi
 Because fourth-order sample kurtosis $`\mathbb{E}\{y^4\} - 3(\mathbb{E}\{y^2\})^2`$ raises sample values to the fourth power, it is highly sensitive to impulsive noise and outliers. Hyvärinen's **negentropy approximation** replaces kurtosis with expectations of smooth, bounded-growth non-quadratic contrast functions $`G(y)`$:
 
 ```math
-J_G(b) \propto \Big[ \mathbb{E}\!\left\{G\!\left(b^T Z\right)\right\} - \mathbb{E}\!\left\{G(v)\right\} \Big]^2,
+J_G(b) \propto \Big[ \mathbb{E}\left\{G\left(b^T Z\right)\right\} - \mathbb{E}\left\{G(v)\right\} \Big]^2,
 \qquad v \sim \mathcal{N}(0, 1).
 ```
 
 Using the Gaussian-type outlier-robust contrast function specified on the assignment sheet,
 
 ```math
-G(y) = -\exp\!\left(-\frac{y^2}{2}\right),
+G(y) = -\exp\left(-\frac{y^2}{2}\right),
 \qquad
-g(y) = G'(y) = y \exp\!\left(-\frac{y^2}{2}\right),
+g(y) = G'(y) = y \exp\left(-\frac{y^2}{2}\right),
 \qquad
-g'(y) = G''(y) = \left(1 - y^2\right) \exp\!\left(-\frac{y^2}{2}\right),
+g'(y) = G''(y) = \left(1 - y^2\right) \exp\left(-\frac{y^2}{2}\right),
 ```
 
 the derivative of $`f(b) = [f_1(b)]^2`$ with respect to $`b`$ is proportional to
 
 ```math
-\frac{\partial f}{\partial b} \propto f_1(b) \, \mathbb{E}\!\left\{Z g\!\left(b^T Z\right)\right\}.
+\frac{\partial f}{\partial b} \propto f_1(b) \, \mathbb{E}\left\{Z g\left(b^T Z\right)\right\}.
 ```
 
 In `codes/Section3.m` (lines 26–41), a reference Gaussian vector `v = randn(1, T)` is drawn for each row, the scalar score is tracked as `f = mean(-exp(-y.^2/2) - mean(exp(-v.^2/2)))^2`, the direction vector is formed as `df = sqrt(f) * (Z * g.')` where `g = y .* exp(-y.^2/2)`, and the **Gradient Projection** step is executed with $`\mu = 4`$ followed by Gram-Schmidt orthogonalization and unit-norm projection:
 
 ```math
 \begin{aligned}
-\tilde{b}_i^{(k+1)} &= b_i^{(k)} - \mu \sqrt{f\!\left(b_i^{(k)}\right)} \, Z \, g\!\left(\left(b_i^{(k)}\right)^T Z\right)^T, \\
+\tilde{b}_i^{(k+1)} &= b_i^{(k)} - \mu \sqrt{f\left(b_i^{(k)}\right)} \, Z \, g\left(\left(b_i^{(k)}\right)^T Z\right)^T, \\
 \hat{b}_i^{(k+1)} &= \left(I_3 - \sum_{j=1}^{i-1} b_j b_j^T\right) \tilde{b}_i^{(k+1)}, \\
 b_i^{(k+1)} &= \frac{\hat{b}_i^{(k+1)}}{\left\|\hat{b}_i^{(k+1)}\right\|_2}.
 \end{aligned}
@@ -298,7 +298,7 @@ Applying Newton's method to the Kuhn-Tucker stationary condition $`\mathbb{E}\{Z
 
 ```math
 \begin{aligned}
-\tilde{b}_i^{(k+1)} &= \mathbb{E}\!\left\{Z g\!\left(\left(b_i^{(k)}\right)^T Z\right)\right\} - \mathbb{E}\!\left\{g'\!\left(\left(b_i^{(k)}\right)^T Z\right)\right\} b_i^{(k)}, \\
+\tilde{b}_i^{(k+1)} &= \mathbb{E}\left\{Z g\left(\left(b_i^{(k)}\right)^T Z\right)\right\} - \mathbb{E}\left\{g'\left(\left(b_i^{(k)}\right)^T Z\right)\right\} b_i^{(k)}, \\
 \hat{b}_i^{(k+1)} &= \left(I_3 - \sum_{j=1}^{i-1} b_j b_j^T\right) \tilde{b}_i^{(k+1)}, \\
 b_i^{(k+1)} &= \frac{\hat{b}_i^{(k+1)}}{\left\|\hat{b}_i^{(k+1)}\right\|_2},
 \end{aligned}
@@ -307,9 +307,9 @@ b_i^{(k+1)} &= \frac{\hat{b}_i^{(k+1)}}{\left\|\hat{b}_i^{(k+1)}\right\|_2},
 where for $`G(y) = -\exp(-y^2 / 2)`$:
 
 ```math
-g(y) = y \exp\!\left(-\frac{y^2}{2}\right),
+g(y) = y \exp\left(-\frac{y^2}{2}\right),
 \qquad
-g'(y) = \left(1 - y^2\right) \exp\!\left(-\frac{y^2}{2}\right).
+g'(y) = \left(1 - y^2\right) \exp\left(-\frac{y^2}{2}\right).
 ```
 
 In `codes/Section4.m` (lines 31–35), this update is implemented at each iteration as:
