@@ -117,7 +117,7 @@ and conclude that $f(x)$ possesses a unique global minimum.
 
 #### Part 4 — Analytical Unconstrained Minimizer
 
-Find the exact unconstrained minimizer $x^*$ of $f(x)$ analytically by setting the gradient vector equal to zero ($\nabla f(x) = 0$).
+Find the exact unconstrained minimizer $`x^*`$ of $f(x)$ analytically by setting the gradient vector equal to zero ($\nabla f(x) = 0$).
 
 #### Part 5 — Steepest Descent Algorithm
 
@@ -190,7 +190,7 @@ m_2 = \frac{\Delta x_2}{\Delta x_1}\bigg|_{s_1 = \text{const}} = \frac{a_{22}}{a
 m_1 = \frac{\Delta x_2}{\Delta x_1}\bigg|_{s_2 = \text{const}} = \frac{a_{21}}{a_{11}} = \frac{0.8}{0.6} = \frac{4}{3} \approx 1.3333.
 ```
 
-For the given matrix $A = \begin{bmatrix} 0.6 & 0.8 \\ 0.8 & -0.6 \end{bmatrix}$, the two columns are orthogonal ($\mathbf{a}_1^T \mathbf{a}_2 = 0$, $m_1 m_2 = -1$) and unit-norm ($\|\mathbf{a}_1\|_2 = \|\mathbf{a}_2\|_2 = 1$), so $\mathcal{R}_X$ is a rotated $6 \times 4$ rectangle whose four corners are the images of $(s_1, s_2) \in \{(\pm 3, \pm 2)\}$:
+For the given matrix $`A = \begin{bmatrix} 0.6 & 0.8 \\ 0.8 & -0.6 \end{bmatrix}`$, the two columns are orthogonal ($\mathbf{a}_1^T \mathbf{a}_2 = 0$, $m_1 m_2 = -1$) and unit-norm ($\|\mathbf{a}_1\|_2 = \|\mathbf{a}_2\|_2 = 1$), so $\mathcal{R}_X$ is a rotated $6 \times 4$ rectangle whose four corners are the images of $(s_1, s_2) \in \{(\pm 3, \pm 2)\}$:
 
 ```math
 \begin{aligned}
@@ -269,7 +269,7 @@ X_{\mathrm{noisy}} = A S + N.
 
 #### Part 4 — Analytical Marginal PDF of $x_1$
 
-Since $A = \begin{bmatrix} 0.6 & 0.8 \\ 0.8 & -0.6 \end{bmatrix}$ is symmetric and orthogonal ($\det(A) = -0.36 - 0.64 = -1$), its inverse equals itself:
+Since $`A = \begin{bmatrix} 0.6 & 0.8 \\ 0.8 & -0.6 \end{bmatrix}`$ is symmetric and orthogonal ($\det(A) = -0.36 - 0.64 = -1$), its inverse equals itself:
 
 ```math
 A^{-1} = \frac{1}{-1} \begin{bmatrix} -0.6 & -0.8 \\ -0.8 & 0.6 \end{bmatrix}
@@ -390,7 +390,7 @@ For zero-mean symmetric uniform sources $S_1 \sim \mathcal{U}(-3, 3)$ and $S_2 \
 
 From these breakpoints (for example, $3.4$ and $0.2$ for $x_1$, which give the unordered pair $\{3|a_{11}|, 2|a_{12}|\} = \{1.8, 1.6\}$), one can recover the **magnitudes** of the products:
 
-1. **Permutation ambiguity between the two terms in each row:** Because convolution is commutative ($f_{S_3} * f_{S_4} = f_{S_4} * f_{S_3}$), the marginal histogram of $x_i$ only reveals the unordered pair $\{3|a_{i1}|, 2|a_{i2}|\}$ and cannot tell which half-width came from $S_1$ and which came from $S_2$ without joint cross-channel information.
+1. **Permutation ambiguity between the two terms in each row:** Because convolution is commutative ($`f_{S_3} * f_{S_4} = f_{S_4} * f_{S_3}`$), the marginal histogram of $x_i$ only reveals the unordered pair $\{3|a_{i1}|, 2|a_{i2}|\}$ and cannot tell which half-width came from $S_1$ and which came from $S_2$ without joint cross-channel information.
 2. **Sign ambiguity of individual matrix entries:** Because $S_1$ and $S_2$ are symmetric about zero, negating any coefficient $a_{ij} \mapsto -a_{ij}$ leaves the distribution of $a_{ij} S_j$ completely unchanged. Thus, the signs of $a_{11}, a_{12}, a_{21}, a_{22}$ (and the relative sign $a_{22} = -0.6$ versus $+0.6$ that makes $A$ invertible/orthogonal rather than rank-deficient) cannot be determined from the two marginal histograms alone; joint information from $(x_1, x_2)$ (such as the 2D scatter plot) is essential.
 
 ### 4.2 Section 2: Unconstrained and Constrained Quadratic Optimization
@@ -480,7 +480,7 @@ In `codes/section_2.m`, the stopping criterion is based on the absolute change i
 \varepsilon = 10^{-6}.
 ```
 
-Since $H = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ has maximum eigenvalue $\lambda_{\max}(H) = 3$, fixed-step Steepest Descent on this quadratic is stable whenever $0 < \mu < 2/\lambda_{\max}(H) = 2/3$. Both $\mu = 0.1$ and $\mu = 0.01$ satisfy this condition and converge, with $\mu = 0.1$ converging much faster ($59$ iterations versus $494$ iterations).
+Since $`H = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}`$ has maximum eigenvalue $\lambda_{\max}(H) = 3$, fixed-step Steepest Descent on this quadratic is stable whenever $0 < \mu < 2/\lambda_{\max}(H) = 2/3$. Both $\mu = 0.1$ and $\mu = 0.01$ satisfy this condition and converge, with $\mu = 0.1$ converging much faster ($59$ iterations versus $494$ iterations).
 
 #### Part 6 — Newton's Method (`newton` in `section_2.m`)
 
@@ -490,7 +490,7 @@ Newton's update is
 x_{k+1} = x_k - H(x_k)^{-1} \nabla f(x_k).
 ```
 
-Because $f(x)$ is an exact second-degree quadratic with constant Hessian $H = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ and linear gradient $\nabla f(x) = Hx - b$ (where $b = [4, 6]^T$), the very first Newton step from any initial point $x_0 \in \mathbb{R}^2$ produces
+Because $f(x)$ is an exact second-degree quadratic with constant Hessian $`H = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}`$ and linear gradient $\nabla f(x) = Hx - b$ (where $b = [4, 6]^T$), the very first Newton step from any initial point $x_0 \in \mathbb{R}^2$ produces
 
 ```math
 x_1 = x_0 - H^{-1}(Hx_0 - b) = H^{-1} b = \begin{bmatrix} 2/3 \\ 8/3 \end{bmatrix} = x^*.
@@ -577,13 +577,13 @@ x_1 \approx -0.5894, \qquad x_2 \approx -0.8078, \qquad f(x) \approx 21.6808 \qu
 x_1 \approx 3.0476 \pm j\,1.8930 \notin \mathbb{R}.
 ```
 
-Therefore, the unique constrained global minimizer on the unit circle is $(x_1^*, x_2^*) \approx (0.494, 0.869)$ with minimum value $f(x^*) \approx 7.237$, which matches the Gradient Projection solution $[0.4946, 0.8691]^T$ from Part 8.
+Therefore, the unique constrained global minimizer on the unit circle is $`(x_1^*, x_2^*) \approx (0.494, 0.869)`$ with minimum value $`f(x^*) \approx 7.237`$, which matches the Gradient Projection solution $[0.4946, 0.8691]^T$ from Part 8.
 
 ## 5. Results & Discussion
 
 ### 5.1 Section 1 — Mixing Matrix Estimation Results (Parts 2 & 3)
 
-Because `unifrnd` and `awgn` draw random realizations on each run, the numerical matrices below are the representative single-run results documented in the submitted Persian report compared against the ground-truth mixing matrix $A = \begin{bmatrix} 0.6 & 0.8 \\ 0.8 & -0.6 \end{bmatrix}$:
+Because `unifrnd` and `awgn` draw random realizations on each run, the numerical matrices below are the representative single-run results documented in the submitted Persian report compared against the ground-truth mixing matrix $`A = \begin{bmatrix} 0.6 & 0.8 \\ 0.8 & -0.6 \end{bmatrix}`$:
 
 | Scenario & Method | Script | Parameters | Reported Estimate $\hat{A}$ | Max Element-wise Error $\Vert\hat{A}-A\Vert_{\max}$ | Frobenius Error $\Vert\hat{A}-A\Vert_F$ |
 | --- | --- | --- | --- | --- | --- |
@@ -619,11 +619,11 @@ All iterative methods in `codes/section_2.m` start from $x_0 = [6, 6]^T$ with st
 ### 5.4 Notes on the Submitted Solutions / Implementation Notes
 
 - **Semester label on the Persian report:** The cover header of `BSS_HW#1_810100205_Arman_Majidi.pdf` matches the author (`Arman Majidi`), student ID (`810100205`), instructor (`Dr. Saeed Akhavan`), and course (`Blind Source Separation`), while listing the semester as Spring 2023-2024 (`1402-1403`); the metadata header at the top of this README follows the repository's standardized semester label (`Spring 2024-2025`).
-- **Row-wise vs. column-wise normalization in `section_1.m` and `section_1_noiseTest.m`:** In Part 2 of the report, the theoretical derivation defines the spatial direction vectors as the columns of $A$, with slopes $a_{21}/a_{11} = 4/3$ and $a_{22}/a_{12} = -3/4$. In the MATLAB scripts (`section_1.m` lines 38–48 and 84–94, and `section_1_noiseTest.m` lines 36–46 and 68–78), `A_pred` is initialized as `ones(2,2)`, the two reciprocal slopes `a_1_slope_pred` ($\approx 4/3$) and `a_2_slope_pred` ($\approx -3/4$) are placed in the second column `A_pred(:, 2)`, and each **row** is normalized to unit norm. Because the ground-truth matrix $A = \begin{bmatrix} 0.6 & 0.8 \\ 0.8 & -0.6 \end{bmatrix}$ is symmetric ($a_{12} = a_{21} = 0.8$) and orthogonal with $a_{11} = 0.6 > 0$ and $a_{21} = 0.8 > 0$, normalizing rows $[1, 4/3]$ and $[1, -3/4]$ produces $\begin{bmatrix} 0.6 & 0.8 \\ 0.8 & -0.6 \end{bmatrix}$, matching $A$ directly.
+- **Row-wise vs. column-wise normalization in `section_1.m` and `section_1_noiseTest.m`:** In Part 2 of the report, the theoretical derivation defines the spatial direction vectors as the columns of $A$, with slopes $a_{21}/a_{11} = 4/3$ and $a_{22}/a_{12} = -3/4$. In the MATLAB scripts (`section_1.m` lines 38–48 and 84–94, and `section_1_noiseTest.m` lines 36–46 and 68–78), `A_pred` is initialized as `ones(2,2)`, the two reciprocal slopes `a_1_slope_pred` ($\approx 4/3$) and `a_2_slope_pred` ($\approx -3/4$) are placed in the second column `A_pred(:, 2)`, and each **row** is normalized to unit norm. Because the ground-truth matrix $`A = \begin{bmatrix} 0.6 & 0.8 \\ 0.8 & -0.6 \end{bmatrix}`$ is symmetric ($a_{12} = a_{21} = 0.8$) and orthogonal with $a_{11} = 0.6 > 0$ and $a_{21} = 0.8 > 0$, normalizing rows $[1, 4/3]$ and $[1, -3/4]$ produces $`\begin{bmatrix} 0.6 & 0.8 \\ 0.8 & -0.6 \end{bmatrix}`$, matching $A$ directly.
 - **Minor typographical slips in the Persian report (Pages 7, 9, 10, and 12):**
   - On **Page 9 (Part 5)**, the first line of the boxed inequality for $x_1$ is printed as $5 - 1.33 x_2 \le x_1 \le 5 - 1.33 x_2$ (missing the minus sign on the lower bound $-5 - 1.33 x_2$), and inside the piecewise integral for $f_{X_2}(x_2)$, the integration variable $x_1$ is written on the right-hand side instead of $x_2$ (and $7.05 + 2.08 x_1$ instead of $7.5 + 2.08 x_2$). The plotted marginal PDF in Figure 1.9 is drawn using the correct symmetric formula in $x_2$.
-  - On **Page 10 (Part 6)**, in the second line for $F_{X_2}(x_2)$, the upper integration limit and right-hand argument are copied as $x_1 - s_3$ and $x_1$ instead of $x_2 - s_3$ and $x_2$, and the boxed convolution formulas write the CDF symbol $F_{X_i}$ on the left-hand side of the PDF convolution $f_{S_4} * f_{S_3}$.
-  - On **Page 12 (Part 3)**, the discriminant of $x_1^2 + x_1 x_2 + x_2^2$ is written over the arrow as $\Delta = x_2^2 - 4 * x_2^2 = 3x_2^2$ (omitting the minus sign before $3x_2^2$), while the next arrow immediately writes the correct conclusion $\Delta < 0 \to \text{no real roots}$.
+  - On **Page 10 (Part 6)**, in the second line for $F_{X_2}(x_2)$, the upper integration limit and right-hand argument are copied as $x_1 - s_3$ and $x_1$ instead of $x_2 - s_3$ and $x_2$, and the boxed convolution formulas write the CDF symbol $F_{X_i}$ on the left-hand side of the PDF convolution $`f_{S_4} * f_{S_3}`$.
+  - On **Page 12 (Part 3)**, the discriminant of $x_1^2 + x_1 x_2 + x_2^2$ is written over the arrow as $`\Delta = x_2^2 - 4 * x_2^2 = 3x_2^2`$ (omitting the minus sign before $3x_2^2$), while the next arrow immediately writes the correct conclusion $\Delta < 0 \to \text{no real roots}$.
 
 ## 6. How to Use
 
