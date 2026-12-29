@@ -209,7 +209,7 @@ Because BSS has inherent **scaling** and **permutation** ambiguities, the column
 
 ##### Algorithm 1: Direct Extreme-Vertex Slope Estimation
 
-1. **Locate the four extreme sample vertices:** Find the sample indices attaining the minimum and maximum of $x_1$ and $x_2$:
+**Step 1 — Locate the four extreme sample vertices:** Find the sample indices attaining the minimum and maximum of $x_1$ and $x_2$:
 
 ```math
 \begin{aligned}
@@ -222,7 +222,7 @@ P_{\min, 2} &= \big(x_1(i_{\min, 2}),\, x_2(i_{\min, 2})\big).
 \end{aligned}
 ```
 
-2. **Compute and average opposite edge slopes:** Pair the four vertices to form the two pairs of parallel edges of the parallelogram and average their slopes:
+**Step 2 — Compute and average opposite edge slopes:** Pair the four vertices to form the two pairs of parallel edges of the parallelogram and average their slopes:
 
 ```math
 \begin{aligned}
@@ -239,7 +239,7 @@ P_{\min, 2} &= \big(x_1(i_{\min, 2}),\, x_2(i_{\min, 2})\big).
 \end{aligned}
 ```
 
-3. **Normalize each direction vector to unit Euclidean norm:** Initialize unnormalized direction vectors $[1, \hat{m}_1]^T$ and $[1, \hat{m}_2]^T$ and divide each by its $\ell_2$-norm:
+**Step 3 — Normalize each direction vector to unit Euclidean norm:** Initialize unnormalized direction vectors $[1, \hat{m}_1]^T$ and $[1, \hat{m}_2]^T$ and divide each by its $\ell_2$-norm:
 
 ```math
 \hat{\mathbf{a}}_1 = \frac{1}{\sqrt{1 + \hat{m}_1^2}} \begin{bmatrix} 1 \\ \hat{m}_1 \end{bmatrix},
@@ -265,7 +265,7 @@ X_{\mathrm{noisy}} = A S + N.
 
 - **Vulnerability of Algorithm 1:** Because Gaussian noise perturbs individual extreme points outward in random directions, the four coordinate extrema no longer coincide with the true corners of the noiseless parallelogram $A(\mathcal{R}_S)$. Consequently, slopes computed solely from the four extreme points suffer noticeable bias.
 - **Robustness of Algorithm 2:** By setting `line_len = 1000` and tightening the neighborhood radius to `dist_threshold = 0.3` in `section_1_noiseTest.m`, `slope_finder` gathers multiple samples along each edge and performs linear regression (`polyfit`), averaging out zero-mean noise perturbations along the four sides of the parallelogram (Figure 1.4 of the report).
-- **Quantitative evaluation metrics:** As noted in the report, the estimation quality under noise can be quantified directly by the **element-wise absolute error** $\| \hat{A} - A \|_{\max} = \max_{i,j} |\hat{a}_{ij} - a_{ij}|$ (or the Frobenius norm error $\|\hat{A} - A\|_F$), which drops from $0.0421$ in Algorithm 1 to $0.0120$ in Algorithm 2 (less than $\approx 0.012$ per entry, well within the report's stated $0.1$ tolerance bound).
+- **Quantitative evaluation metrics:** As noted in the report, the estimation quality under noise can be quantified directly by the **element-wise absolute error** $\| \hat{A} - A \|_{\max} = \max_{i,j} |\hat{a}_{ij} - a_{ij}|$ (or the Frobenius norm error $\|\hat{A} - A\|_F$), which drops from $0.0216$ in Algorithm 1 to $0.0120$ in Algorithm 2 (less than $\approx 0.012$ per entry, well within the report's stated $0.1$ tolerance bound).
 
 #### Part 4 — Analytical Marginal PDF of $x_1$
 
@@ -557,7 +557,7 @@ Multiplying through by $2x_1 x_2$ and using $x_2^2 = 1 - x_1^2$ gives $4x_2 = 1 
 
 Solving this system yields four roots (two real feasible stationary points on the unit circle and one complex conjugate pair):
 
-1. **Constrained global minimum:**
+**Root 1 — Constrained global minimum:**
 
 ```math
 \boxed{
@@ -565,13 +565,13 @@ x_1^* \approx 0.4943, \qquad x_2^* \approx 0.8693, \qquad f(x^*) \approx 7.2367 
 }
 ```
 
-2. **Constrained global maximum:**
+**Root 2 — Constrained global maximum:**
 
 ```math
 x_1 \approx -0.5894, \qquad x_2 \approx -0.8078, \qquad f(x) \approx 21.6808 \quad (\gamma \approx 5.0785).
 ```
 
-3. **Inadmissible complex roots:**
+**Roots 3 & 4 — Inadmissible complex roots:**
 
 ```math
 x_1 \approx 3.0476 \pm j\,1.8930 \notin \mathbb{R}.
@@ -585,7 +585,7 @@ Therefore, the unique constrained global minimizer on the unit circle is $(x_1^*
 
 Because `unifrnd` and `awgn` draw random realizations on each run, the numerical matrices below are the representative single-run results documented in the submitted Persian report compared against the ground-truth mixing matrix $A = \begin{bmatrix} 0.6 & 0.8 \\ 0.8 & -0.6 \end{bmatrix}$:
 
-| Scenario & Method | Script | Parameters | Reported Estimate $\hat{A}$ | Max Element-wise Error $\|\hat{A}-A\|_{\max}$ | Frobenius Error $\|\hat{A}-A\|_F$ |
+| Scenario & Method | Script | Parameters | Reported Estimate $\hat{A}$ | Max Element-wise Error $\Vert\hat{A}-A\Vert_{\max}$ | Frobenius Error $\Vert\hat{A}-A\Vert_F$ |
 | --- | --- | --- | --- | --- | --- |
 | Ground-truth mixing matrix $A$ | — | $T = 1000$ | $`\begin{bmatrix} 0.6000 & 0.8000 \\ 0.8000 & -0.6000 \end{bmatrix}`$ | $0$ | $0$ |
 | Noiseless — Algorithm 1 (Extreme vertices) | `section_1.m` | 4 extreme points | $`\begin{bmatrix} 0.5986 & 0.8011 \\ 0.8154 & -0.5788 \end{bmatrix}`$ | $0.0212$ | $0.0263$ |
@@ -613,15 +613,15 @@ All iterative methods in `codes/section_2.m` start from $x_0 = [6, 6]^T$ with st
 | Part 5 — Steepest Descent (`steepest_descend`) | Unconstrained | $0.01$ | $494$ | $[0.6736,\ 2.6597]^T$ | $3.6667$ |
 | Part 6 — Newton's method (`newton`) | Unconstrained | — | $1$ | $[0.6667,\ 2.6667]^T$ | $3.6667$ |
 | Part 7 — Alternating Minimization (`alternation_minimization`) | Unconstrained | Closed-form coordinate steps | $14$ | $[0.6663,\ 2.6669]^T$ | $3.6667$ |
-| Part 8 — Gradient Projection (`gradient_projection`) | $\|x\|_2 = 1$ | $0.1$ | $15$ | $[0.4946,\ 0.8691]^T$ | $7.2367$ |
-| Part 9 — Analytical Lagrange multipliers | $\|x\|_2 = 1$ | — | — | $[0.4943,\ 0.8693]^T$ | $7.2367$ |
+| Part 8 — Gradient Projection (`gradient_projection`) | $\Vert x\Vert_2 = 1$ | $0.1$ | $15$ | $[0.4946,\ 0.8691]^T$ | $7.2367$ |
+| Part 9 — Analytical Lagrange multipliers | $\Vert x\Vert_2 = 1$ | — | — | $[0.4943,\ 0.8693]^T$ | $7.2367$ |
 
 ### 5.4 Notes on the Submitted Solutions / Implementation Notes
 
-- **Header metadata on the Persian report:** The cover header of `BSS_HW#1_810100205_Arman_Majidi.pdf` lists an earlier student ID (`810100205`) and instructor name from when the report PDF was originally compiled; the standardized repository metadata at the top of this README follows the course reference convention (`Dr. Masoud Babaie-Zadeh`, Student ID `404200644`).
+- **Semester label on the Persian report:** The cover header of `BSS_HW#1_810100205_Arman_Majidi.pdf` matches the author (`Arman Majidi`), student ID (`810100205`), instructor (`Dr. Saeed Akhavan`), and course (`Blind Source Separation`), while listing the semester as Spring 2023-2024 (`1402-1403`); the metadata header at the top of this README follows the repository's standardized semester label (`Spring 2024-2025`).
 - **Row-wise vs. column-wise normalization in `section_1.m` and `section_1_noiseTest.m`:** In Part 2 of the report, the theoretical derivation defines the spatial direction vectors as the columns of $A$, with slopes $a_{21}/a_{11} = 4/3$ and $a_{22}/a_{12} = -3/4$. In the MATLAB scripts (`section_1.m` lines 38–48 and 84–94, and `section_1_noiseTest.m` lines 36–46 and 68–78), `A_pred` is initialized as `ones(2,2)`, the two reciprocal slopes `a_1_slope_pred` ($\approx 4/3$) and `a_2_slope_pred` ($\approx -3/4$) are placed in the second column `A_pred(:, 2)`, and each **row** is normalized to unit norm. Because the ground-truth matrix $A = \begin{bmatrix} 0.6 & 0.8 \\ 0.8 & -0.6 \end{bmatrix}$ is symmetric ($a_{12} = a_{21} = 0.8$) and orthogonal with $a_{11} = 0.6 > 0$ and $a_{21} = 0.8 > 0$, normalizing rows $[1, 4/3]$ and $[1, -3/4]$ produces $\begin{bmatrix} 0.6 & 0.8 \\ 0.8 & -0.6 \end{bmatrix}$, matching $A$ directly.
 - **Minor typographical slips in the Persian report (Pages 7, 9, 10, and 12):**
-  - On **Page 9 (Part 5)**, the first line of the boxed inequality for $x_1$ is printed as $5 - 1.33 x_2 \le x_1 \le 5 - 1.33 x_2$ (missing the minus sign on the lower bound $-5 - 1.33 x_2$), and inside the piecewise integral for $f_{X_2}(x_2)$, the dummy variable $x_1$ is written on the right-hand side instead of $x_2$ (and $7.05 + 2.08 x_1$ instead of $7.5 + 2.08 x_2$). The plotted marginal PDF in Figure 1.9 is drawn using the correct symmetric formula in $x_2$.
+  - On **Page 9 (Part 5)**, the first line of the boxed inequality for $x_1$ is printed as $5 - 1.33 x_2 \le x_1 \le 5 - 1.33 x_2$ (missing the minus sign on the lower bound $-5 - 1.33 x_2$), and inside the piecewise integral for $f_{X_2}(x_2)$, the integration variable $x_1$ is written on the right-hand side instead of $x_2$ (and $7.05 + 2.08 x_1$ instead of $7.5 + 2.08 x_2$). The plotted marginal PDF in Figure 1.9 is drawn using the correct symmetric formula in $x_2$.
   - On **Page 10 (Part 6)**, in the second line for $F_{X_2}(x_2)$, the upper integration limit and right-hand argument are copied as $x_1 - s_3$ and $x_1$ instead of $x_2 - s_3$ and $x_2$, and the boxed convolution formulas write the CDF symbol $F_{X_i}$ on the left-hand side of the PDF convolution $f_{S_4} * f_{S_3}$.
   - On **Page 12 (Part 3)**, the discriminant of $x_1^2 + x_1 x_2 + x_2^2$ is written over the arrow as $\Delta = x_2^2 - 4 * x_2^2 = 3x_2^2$ (omitting the minus sign before $3x_2^2$), while the next arrow immediately writes the correct conclusion $\Delta < 0 \to \text{no real roots}$.
 
