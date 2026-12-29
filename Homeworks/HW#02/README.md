@@ -57,19 +57,19 @@ Plot the scatter diagram of the observations in three-dimensional space using th
 
 Understand each of the following three statements conceptually and verify them mathematically. Denote the eigenvectors ordered from largest to smallest eigenvalue by $u_1$, $u_2$, and $u_3$:
 
-1. **Zero projection along $u_3$:** One of the eigenvalues is zero (corresponding to $u_3$). This means that the observed data have no projection—or in other words, zero dispersion/variance—along the direction of $u_3$. The mathematical equivalent of this statement is
+**Proposition 1 — Zero projection along $u_3$:** One of the eigenvalues is zero (corresponding to $u_3$). This means that the observed data have no projection—or in other words, zero dispersion/variance—along the direction of $u_3$. The mathematical equivalent of this statement is
 
 ```math
 u_3^T X = 0.
 ```
 
-2. **Orthogonality of $u_3$ to the mixing matrix $A$:** The eigenvector $u_3$ is orthogonal to the columns of the mixing matrix $A$ because those columns generated the data, and therefore the data lie entirely within the column space of $A$. The mathematical equivalent of this statement is
+**Proposition 2 — Orthogonality of $u_3$ to the mixing matrix $A$:** The eigenvector $u_3$ is orthogonal to the columns of the mixing matrix $A$ because those columns generated the data, and therefore the data lie entirely within the column space of $A$. The mathematical equivalent of this statement is
 
 ```math
 u_3^T A = 0.
 ```
 
-3. **Equivalence of the signal subspace and column space of $A$:** The eigenvectors $u_1$ and $u_2$ lie in the same two-dimensional subspace as the columns of $A$ (namely $a_1$ and $a_2$). The mathematical equivalent of this statement is
+**Proposition 3 — Equivalence of the signal subspace and column space of $A$:** The eigenvectors $u_1$ and $u_2$ lie in the same two-dimensional subspace as the columns of $A$ (namely $a_1$ and $a_2$). The mathematical equivalent of this statement is
 
 ```math
 A = \begin{bmatrix} u_1 & u_2 \end{bmatrix} C_{2 \times 2}.
@@ -147,7 +147,7 @@ Suppose again that the source signals are known to be single-tone complex expone
 
 #### Part 1 — Planar Embedding of 3D Mixtures and PCA Eigen-Decomposition
 
-The two independent sources $s_1(t) \sim \mathcal{U}(-3, 3)$ and $s_2(t) \sim \mathcal{U}(-2, 2)$ have theoretical variances $\sigma_{s_1}^2 = \frac{(3 - (-3))^2}{12} = 3$ and $\sigma_{s_2}^2 = \frac{(2 - (-2))^2}{12} = \frac{4}{3} \approx 1.3333$. Under thenoiseless linear instantaneous mixing model $X_{3 \times T} = A_{3 \times 2} S_{2 \times T}$ with
+The two independent sources $s_1(t) \sim \mathcal{U}(-3, 3)$ and $s_2(t) \sim \mathcal{U}(-2, 2)$ have theoretical variances $\sigma_{s_1}^2 = \frac{(3 - (-3))^2}{12} = 3$ and $\sigma_{s_2}^2 = \frac{(2 - (-2))^2}{12} = \frac{4}{3} \approx 1.3333$. Under the noiseless linear instantaneous mixing model $X_{3 \times T} = A_{3 \times 2} S_{2 \times T}$ with
 
 ```math
 A = \begin{bmatrix} a_1 & a_2 \end{bmatrix}
@@ -192,7 +192,7 @@ D = \begin{bmatrix}
 
 #### Part 2 — Proof of the Three Subspace Propositions and Calculation of $C_{2 \times 2}$
 
-1. **Why $\lambda_3 = 0 \Longleftrightarrow u_3^T X = 0$:** The quadratic form $u_3^T R_X u_3$ measures the total energy (unnormalized sample variance) of the projection of $X$ onto the unit direction vector $u_3$:
+**Proposition 1 — Why $\lambda_3 = 0 \Longleftrightarrow u_3^T X = 0$:** The quadratic form $u_3^T R_X u_3$ measures the total energy (unnormalized sample variance) of the projection of $X$ onto the unit direction vector $u_3$:
 
 ```math
 \lambda_3 = u_3^T R_X u_3 = u_3^T (X X^T) u_3 = \left\| u_3^T X \right\|_2^2.
@@ -206,7 +206,7 @@ u_3^T X = \mathbf{0}_{1 \times T}.
 
 Statistically and geometrically, the observations have zero variance and no component along $u_3$.
 
-2. **Why $u_3^T A = 0$:** Substituting $X = A S$ into $u_3^T X = 0$ gives $u_3^T A S = \mathbf{0}_{1 \times T}$. Since the two independent sources have full row rank ($\mathrm{rank}(S) = 2$, so $S S^T$ is invertible), right-multiplying by $S^T (S S^T)^{-1}$ yields
+**Proposition 2 — Why $u_3^T A = 0$:** Substituting $X = A S$ into $u_3^T X = 0$ gives $u_3^T A S = \mathbf{0}_{1 \times T}$. Since the two independent sources have full row rank ($\mathrm{rank}(S) = 2$, so $S S^T$ is invertible), right-multiplying by $S^T (S S^T)^{-1}$ yields
 
 ```math
 u_3^T A = \mathbf{0}_{1 \times 2}.
@@ -222,7 +222,7 @@ u_3 = -\frac{n}{\|n\|_2} = \frac{1}{\sqrt{1^2 + 4^2 + (-3)^2}} \begin{bmatrix} 1
 
 and directly checking the inner products with the columns of $A$ confirms $u_3^T a_1 = (1 + 8 - 9)/\sqrt{26} = 0$ and $u_3^T a_2 = (-2 - 4 + 6)/\sqrt{26} = 0$.
 
-3. **Why $A = U_{2d} C_{2 \times 2}$ and closed-form derivations of $C_{2 \times 2}$:** Because $U = [u_1, u_2, u_3]$ is an orthonormal basis of $\mathbb{R}^3$ ($U U^T = I_3 = u_1 u_1^T + u_2 u_2^T + u_3 u_3^T$) and $u_3^T A = 0$, expanding $A = I_3 A$ gives
+**Proposition 3 — Why $A = U_{2d} C_{2 \times 2}$ and closed-form derivations of $C_{2 \times 2}$:** Because $U = [u_1, u_2, u_3]$ is an orthonormal basis of $\mathbb{R}^3$ ($U U^T = I_3 = u_1 u_1^T + u_2 u_2^T + u_3 u_3^T$) and $u_3^T A = 0$, expanding $A = I_3 A$ gives
 
 ```math
 A = \left( u_1 u_1^T + u_2 u_2^T + u_3 u_3^T \right) A
@@ -235,14 +235,14 @@ U_{2d} = \begin{bmatrix} u_1 & u_2 \end{bmatrix} \in \mathbb{R}^{3 \times 2}.
 
 In the Persian report (Pages 2–3), $C_{2 \times 2}$ is derived and cross-verified in two equivalent ways:
 
-- **Method A (Direct projection via orthonormality of $U_{2d}$, implemented in `Section1.m` line 28 as `C = U_2d.' * A`):** Left-multiplying $A = U_{2d} C_{2 \times 2}$ by $U_{2d}^T$ and using $U_{2d}^T U_{2d} = I_2$ yields
+**Method A (Direct projection via orthonormality of $U_{2d}$, implemented in `Section1.m` line 28 as `C = U_2d.' * A`):** Left-multiplying $A = U_{2d} C_{2 \times 2}$ by $U_{2d}^T$ and using $U_{2d}^T U_{2d} = I_2$ yields
 
 ```math
 C_{2 \times 2} = U_{2d}^T A_{3 \times 2}
 = \begin{bmatrix} 3.7234 & -2.7940 \\ -0.3690 & -1.0925 \end{bmatrix}.
 ```
 
-- **Method B (Via the whitened signals $Z_{2d}$ and right pseudoinverse of $S$):** In the full/reduced PCA whitening model $X = A S$ and $Z_{2d} = B_{2d} X = D_{2d}^{-1/2} U_{2d}^T X$, the pseudo-inverse reconstruction is $X = U_{2d} D_{2d}^{1/2} Z_{2d}$. Equating $A S = U_{2d} D_{2d}^{1/2} Z_{2d}$ and substituting $A = U_{2d} C_{2 \times 2}$ gives
+**Method B (Via the whitened signals $Z_{2d}$ and right pseudoinverse of $S$):** In the full/reduced PCA whitening model $X = A S$ and $Z_{2d} = B_{2d} X = D_{2d}^{-1/2} U_{2d}^T X$, the pseudo-inverse reconstruction is $X = U_{2d} D_{2d}^{1/2} Z_{2d}$. Equating $A S = U_{2d} D_{2d}^{1/2} Z_{2d}$ and substituting $A = U_{2d} C_{2 \times 2}$ gives
 
 ```math
 U_{2d} C_{2 \times 2} S = U_{2d} D_{2d}^{1/2} Z_{2d}
@@ -297,13 +297,13 @@ X_{3 \times T} = Q_{3 \times 3} G_{3 \times T} V_{T \times T}^T,
 
 where $Q \in \mathbb{R}^{3 \times 3}$ and $V \in \mathbb{R}^{T \times T}$ are orthogonal matrices ($Q^T Q = Q Q^T = I_3$, $V^T V = V V^T = I_T$) and $G \in \mathbb{R}^{3 \times T}$ contains the non-negative singular values $\sigma_1 \ge \sigma_2 \ge \sigma_3 \ge 0$ on its main diagonal. *(In the Persian report, $V^T$ is written symbolically as $V$ in $X = Q G V$, while in `Section1.m` line 52 it is called `[Q, G, V_T] = svd(X)`.)*
 
-1. **Rank of $X$:** Because $\sigma_1 > 0$, $\sigma_2 > 0$, and $\sigma_3 \approx 0$ (reflecting $\mathrm{rank}(A) = 2$ and $\mathrm{rank}(S) = 2$), the matrix $X$ has **rank $2$**:
+**Property 1 — Rank of $X$:** Because $\sigma_1 > 0$, $\sigma_2 > 0$, and $\sigma_3 \approx 0$ (reflecting $\mathrm{rank}(A) = 2$ and $\mathrm{rank}(S) = 2$), the matrix $X$ has **rank $2$**:
 
 ```math
 \mathrm{rank}(X) = 2.
 ```
 
-2. **Relationship between $G$ and $D$, and between $Q$ and $U$:** Substituting $X = Q G V^T$ into $R_X = X X^T$ and using the orthonormality of the rows of $V^T$ ($V^T V = I_T$) gives
+**Property 2 — Relationship between $G$ and $D$, and between $Q$ and $U$:** Substituting $X = Q G V^T$ into $R_X = X X^T$ and using the orthonormality of the rows of $V^T$ ($V^T V = I_T$) gives
 
 ```math
 R_X = X X^T = \left( Q G V^T \right) \left( Q G V^T \right)^T
@@ -323,7 +323,7 @@ Q = \pm U,
 
 where $\pm$ indicates that each normalized eigenvector column in $U$ is unique up to a $\pm 1$ sign flip ($q_i = \pm u_i$).
 
-3. **Relationship between $V^T$ and the whitened matrix $Z$:** From $Z_{2d} = D_{2d}^{-1/2} U_{2d}^T X$, left-multiplying by $U_{2d} D_{2d}^{1/2}$ reconstructs $X = U_{2d} D_{2d}^{1/2} Z_{2d}$. Comparing this with the rank-2 truncated SVD $X = Q_{3 \times 2} G_{2 \times 2} V_{2 \times T}^T$ (where $V_{2 \times T}^T$ denotes the first two rows of $V^T$, i.e., the first two columns of $V$ transposed) and using $Q_{3 \times 2} = \pm U_{2d}$ and $G_{2 \times 2} = D_{2d}^{1/2}$ yields
+**Property 3 — Relationship between $V^T$ and the whitened matrix $Z$:** From $Z_{2d} = D_{2d}^{-1/2} U_{2d}^T X$, left-multiplying by $U_{2d} D_{2d}^{1/2}$ reconstructs $X = U_{2d} D_{2d}^{1/2} Z_{2d}$. Comparing this with the rank-2 truncated SVD $X = Q_{3 \times 2} G_{2 \times 2} V_{2 \times T}^T$ (where $V_{2 \times T}^T$ denotes the first two rows of $V^T$, i.e., the first two columns of $V$ transposed) and using $Q_{3 \times 2} = \pm U_{2d}$ and $G_{2 \times 2} = D_{2d}^{1/2}$ yields
 
 ```math
 \boxed{
@@ -357,13 +357,13 @@ F_{2 \times 2} = S_{2 \times T} Z_{2 \times T}^T = \pm A^\dagger Q_{3 \times 2} 
 
 In the Persian report (Page 6), both methods are evaluated and compared:
 
-- **Direct correlation with whitened signals (`F = S * Z_2d.'`):**
+**Direct correlation with whitened signals (`F = S * Z_2d.'`):**
 
 ```math
 F = \begin{bmatrix} 48.0041 & -29.1940 \\ -16.2129 & -32.2421 \end{bmatrix}.
 ```
 
-- **Pseudoinverse SVD formula (`F = A \ Q * G(:, 1:2)`):**
+**Pseudoinverse SVD formula (`F = A \ Q * G(:, 1:2)`):**
 
 ```math
 F_{\mathrm{SVD}} = \begin{bmatrix} -48.0041 & 29.1940 \\ 16.2129 & 32.2421 \end{bmatrix} = -F,
@@ -519,7 +519,7 @@ As shown in Figure 2.2 of the report, $P_{\mathrm{MUSIC}}(\theta)$ exhibits two 
 
 Given the prior knowledge that each source is a single-tone complex exponential $s(f) = \exp(j 2\pi f t) \in \mathbb{C}^{1 \times T}$ in the VLF/LF range, `Section2.m` (lines 54–67) defines a candidate frequency grid from $300\ \mathrm{Hz}$ to $30\ \mathrm{kHz}$ in $10\ \mathrm{Hz}$ increments (`f_var = 3e2: 1e1 :3e4`, $2971$ frequencies) and constructs the candidate temporal dictionary matrix `s_f = exp(1j * 2*pi * f_var.' * t)`.
 
-In the SVD $X = Q G V^H$, the first two rows of $V^H$ span the row space of $S(t)$, which means the first two columns $V_{\mathrm{sig}} = V(:, 1:2) \in \mathbb{C}^{1000 \times 2}$ span the conjugate source waveforms $s_i(t)^* = \exp(-j 2\pi f_i t)$. Consequently, the Hermitian inner product between the conjugate basis $V_{\mathrm{sig}}$ and a candidate tone $s(f)^*$ is given directly by the matrix product $s(f) V_{\mathrm{sig}}$, and the **Temporal Beamforming** objective is
+In the SVD $X = Q G V^H$, the first two rows of $V^H$ span the row space of $S(t)$, which means the first two columns $V_{\mathrm{sig}} = V(:, 1:2) \in \mathbb{C}^{1000 \times 2}$ span the conjugate source waveforms $`s_i(t)^* = \exp(-j 2\pi f_i t)`$. Consequently, the Hermitian inner product between the conjugate basis $V_{\mathrm{sig}}$ and a candidate tone $`s(f)^*`$ is given directly by the matrix product $s(f) V_{\mathrm{sig}}$, and the **Temporal Beamforming** objective is
 
 ```math
 P_{\mathrm{BF}}(f) = \left\| s(f) V_{\mathrm{sig}} \right\|_2,
@@ -566,10 +566,10 @@ In `codes/Section2.m`, the true parameters are $\theta_1 = 10^\circ$, $\theta_2 
 
 | Problem Part & Method | Target Parameter | Subspace Used & Dimension | Objective Function | Ground-Truth Values | Estimated Peak Locations | Reported Peak Heights |
 | --- | --- | --- | --- | --- | --- | --- |
-| Part 2 — Spatial Beamforming | DOA ($\theta_1, \theta_2$) | $Q_{\mathrm{sig}} \in \mathbb{C}^{10 \times 2}$ ($2$ cols) | $\left\|a(\theta)^H Q_{\mathrm{sig}}\right\|_2$ | $10^\circ,\ 20^\circ$ | $10^\circ,\ 20^\circ$ | $3.23042$ (at $10^\circ$), $3.23153$ (at $20^\circ$) |
-| Part 3 — Spatial MUSIC | DOA ($\theta_1, \theta_2$) | $Q_{\mathrm{null}} \in \mathbb{C}^{10 \times 8}$ ($8$ cols) | $1 / \left\|a(\theta)^H Q_{\mathrm{null}}\right\|_2$ | $10^\circ,\ 20^\circ$ | $10^\circ,\ 20^\circ$ | $11.9403$ (at $10^\circ$), $12.825$ (at $20^\circ$) |
-| Part 4 — Temporal Beamforming | Frequency ($f_2, f_1$) | $V_{\mathrm{sig}} \in \mathbb{C}^{1000 \times 2}$ ($2$ cols) | $\left\|s(f) V_{\mathrm{sig}}\right\|_2$ | $10\ \mathrm{kHz},\ 20\ \mathrm{kHz}$ | $10\ \mathrm{kHz},\ 20\ \mathrm{kHz}$ | $30.7832$ (at $10\ \mathrm{kHz}$), $30.8099$ (at $20\ \mathrm{kHz}$) |
-| Part 5 — Temporal MUSIC | Frequency ($f_2, f_1$) | $V_{\mathrm{null}} \in \mathbb{C}^{1000 \times 998}$ ($998$ cols) | $1 / \left\|s(f) V_{\mathrm{null}}\right\|_2$ | $10\ \mathrm{kHz},\ 20\ \mathrm{kHz}$ | $10\ \mathrm{kHz},\ 20\ \mathrm{kHz}$ | $0.104138$ (at $10\ \mathrm{kHz}$), $0.105017$ (at $20\ \mathrm{kHz}$) |
+| Part 2 — Spatial Beamforming | DOA ($\theta_1, \theta_2$) | $Q_{\mathrm{sig}} \in \mathbb{C}^{10 \times 2}$ ($2$ cols) | $\left\Vert a(\theta)^H Q_{\mathrm{sig}}\right\Vert_2$ | $10^\circ,\ 20^\circ$ | $10^\circ,\ 20^\circ$ | $3.23042$ (at $10^\circ$), $3.23153$ (at $20^\circ$) |
+| Part 3 — Spatial MUSIC | DOA ($\theta_1, \theta_2$) | $Q_{\mathrm{null}} \in \mathbb{C}^{10 \times 8}$ ($8$ cols) | $1 / \left\Vert a(\theta)^H Q_{\mathrm{null}}\right\Vert_2$ | $10^\circ,\ 20^\circ$ | $10^\circ,\ 20^\circ$ | $11.9403$ (at $10^\circ$), $12.825$ (at $20^\circ$) |
+| Part 4 — Temporal Beamforming | Frequency ($f_2, f_1$) | $V_{\mathrm{sig}} \in \mathbb{C}^{1000 \times 2}$ ($2$ cols) | $\left\Vert s(f) V_{\mathrm{sig}}\right\Vert_2$ | $10\ \mathrm{kHz},\ 20\ \mathrm{kHz}$ | $10\ \mathrm{kHz},\ 20\ \mathrm{kHz}$ | $30.7832$ (at $10\ \mathrm{kHz}$), $30.8099$ (at $20\ \mathrm{kHz}$) |
+| Part 5 — Temporal MUSIC | Frequency ($f_2, f_1$) | $V_{\mathrm{null}} \in \mathbb{C}^{1000 \times 998}$ ($998$ cols) | $1 / \left\Vert s(f) V_{\mathrm{null}}\right\Vert_2$ | $10\ \mathrm{kHz},\ 20\ \mathrm{kHz}$ | $10\ \mathrm{kHz},\ 20\ \mathrm{kHz}$ | $0.104138$ (at $10\ \mathrm{kHz}$), $0.105017$ (at $20\ \mathrm{kHz}$) |
 
 ### 5.3 Notes on the Submitted Solutions / Implementation Notes
 
