@@ -1,10 +1,10 @@
 # Homework 4: Non-Stationary Blind Source Separation via Joint Diagonalization (GEVD & Alternating Minimization) and Temporally Correlated BSS via Time-Lagged GEVD
 
-**Course:** Blind Source Separation  
-**Instructor:** Dr. Saeed Akhavan  
-**Author:** Arman Majidi  
-**Student ID:** 810100205  
-**University:** University of Tehran  
+**Course:** Blind Source Separation
+**Instructor:** Dr. Saeed Akhavan
+**Author:** Arman Majidi
+**Student ID:** 810100205
+**University:** University of Tehran
 **Semester:** Spring 2024-2025
 
 ## 1. Overview & Assignment Structure
@@ -161,9 +161,9 @@ Note two fundamental structural properties of this model:
 **Property 1 — Exact orthogonality of $`s_1^{(k)}(t)`$ and $`s_2^{(k)}(t)`$ within every window $`k`$:** Because $`\sin(2\pi t)`$ ($`1\ \mathrm{Hz}`$) and $`\sin(4\pi t)`$ ($`2\ \mathrm{Hz}`$) are harmonics with an integer number of periods on each unit interval $`[k-1, k)`$, their discrete inner product over the $`N_w = 20`$ samples of window $`k`$ is identically zero:
 
 ```math
-\sum_{n=0}^{19} \sin\!\left(2\pi \frac{n}{20}\right) \sin\!\left(4\pi \frac{n}{20}\right) = 0,
+\sum_{n=0}^{19} \sin\left(2\pi \frac{n}{20}\right) \sin\left(4\pi \frac{n}{20}\right) = 0,
 \qquad
-\sum_{n=0}^{19} \sin^2\!\left(2\pi \frac{n}{20}\right) = \sum_{n=0}^{19} \sin^2\!\left(4\pi \frac{n}{20}\right) = \frac{N_w}{2} = 10.
+\sum_{n=0}^{19} \sin^2\left(2\pi \frac{n}{20}\right) = \sum_{n=0}^{19} \sin^2\left(4\pi \frac{n}{20}\right) = \frac{N_w}{2} = 10.
 ```
 
 Consequently, in the $`k`$-th window, the unnormalized $`2 \times 2`$ source correlation matrix $`R_S^{(k)} = S^{(k)} \left(S^{(k)}\right)^T`$ is **strictly diagonal**:
@@ -196,7 +196,7 @@ Seeking an unmixing matrix $`B`$ such that $`B R_X^{(1)} B^T = R_S^{(1)}`$ and $
 ```math
 R_X^{(1)} B^T = R_X^{(2)} B^T \Gamma
 \quad \Longleftrightarrow \quad
-\left[B^T, \Gamma\right] = \mathrm{GEVD}\!\left(R_X^{(1)}, R_X^{(2)}\right),
+\left[B^T, \Gamma\right] = \mathrm{GEVD}\left(R_X^{(1)}, R_X^{(2)}\right),
 ```
 
 where the generalized eigenvalues on the diagonal of $`\Gamma`$ equal the ratios of the source energies between Window 1 and Window 2:
@@ -350,7 +350,7 @@ R_S(\tau_1) = B R_X(\tau_1) B^T, \\
 R_S(\tau_2) = B R_X(\tau_2) B^T,
 \end{cases}
 \quad \stackrel{\mathrm{GEVD}\left(R_X(\tau_1),\, R_X(\tau_2)\right)}{\Longrightarrow} \quad
-\left[B^T, \Gamma\right] = \mathrm{eig}\!\left(R_X(\tau_1), R_X(\tau_2)\right),
+\left[B^T, \Gamma\right] = \mathrm{eig}\left(R_X(\tau_1), R_X(\tau_2)\right),
 ```
 
 recovers the unmixing matrix $`B`$ in closed form whenever the autocorrelation ratios $`R_{s_1}(\tau_1)/R_{s_1}(\tau_2)`$ and $`R_{s_2}(\tau_1)/R_{s_2}(\tau_2)`$ are distinct.
@@ -364,7 +364,7 @@ For the first dataset `hw4-X1.mat` ($`X_1 \in \mathbb{R}^{2 \times 500}`$, $`f_s
 \qquad
 B^T = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix},
 \qquad
-\hat{S}_1 = \mathrm{row\_normalize}\!\left(B X_1\right).
+\hat{S}_1 = \mathrm{row\_normalize}\left(B X_1\right).
 ```
 
 *(See Section 5.3 for a detailed note on `circshift(X1, fs/4, 1)` versus `circshift(X1, fs/4, 2)`: shifting along dimension 1 by $`25`$ and $`20`$ swaps/preserves the two rows of $`X_1`$, yielding the sum-and-difference matrix $`B^T = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}`$, whereas shifting along the time axis dimension 2 yields the exact unmixing eigenvectors that completely zero out the cross-tone.)*
