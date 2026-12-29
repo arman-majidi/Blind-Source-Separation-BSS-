@@ -1,10 +1,10 @@
 # Homework 8: Blind Source Separation via Mutual Information (KL Divergence) Minimization and Polynomial Score Function Estimation
 
-**Course:** Blind Source Separation  
-**Instructor:** Dr. Saeed Akhavan  
-**Author:** Arman Majidi  
-**Student ID:** 810100205  
-**University:** University of Tehran  
+**Course:** Blind Source Separation
+**Instructor:** Dr. Saeed Akhavan
+**Author:** Arman Majidi
+**Student ID:** 810100205
+**University:** University of Tehran
 **Semester:** Spring 2024-2025
 
 ## 1. Overview & Assignment Structure
@@ -12,7 +12,7 @@
 This folder contains the **English problem statements, analytical derivations, MATLAB implementations, and simulation results for Homework 8**. The assignment investigates **Independent Component Analysis (ICA)** for noisy linear instantaneous mixtures by minimizing the **Kullback-Leibler (KL) divergence** (mutual information) between the separated outputs using **Mean Square Error (MSE) polynomial score function estimation**:
 
 1. **Part 0 — Source and Observation Waveform Visualization:** Loads the $`3 \times 3`$ mixing matrix $`A`$, the $`3 \times 1001`$ source matrix $`S`$, and the $`3 \times 1001`$ additive noise matrix $`\mathrm{Noise}`$ from `hw8.mat`, constructs both the noiseless mixtures $`X_{\mathrm{noNoise}} = A S`$ and the noisy observations $`X = A S + \mathrm{Noise}`$ ($`\mathrm{SNR} \approx 22.11\ \mathrm{dB}`$), and visualizes the three time-domain source waveforms alongside their noiseless and noisy sensor mixtures.
-2. **Part 1 — Mutual Information ($`D_{\mathrm{KL}}`$) Minimization via Linear MSE Score Function Estimation:** Formulates the ICA objective $`f(B) = -H(Y) + \sum_{m=1}^M H(y_m)`$ for the separating system $`Y = B X`$, derives its matrix gradient $`\frac{\partial f}{\partial B} = \mathbb{E}\!\left\{\psi_Y(y) x^T\right\} - B^{-T}`$ in terms of the marginal score functions $`\psi_{y_m}(y_m) = -p'_{y_m}(y_m)/p_{y_m}(y_m)`$, approximates each marginal score function linearly via $`\hat{\psi}_Y(y) = \theta^T K(y)`$ using the $`5`$-th degree polynomial kernel $`K(y) = [1, y, y^2, y^3, y^4, y^5]^T`$ under the integration-by-parts MSE identity $`\hat{\theta} = \left(\mathbb{E}\{K(y)K^T(y)\}\right)^{-1}\mathbb{E}\{K'(y)\}`$, optimizes $`B`$ via Steepest Descent with row-wise unit-norm projection, and evaluates the global system matrix $`P = B A`$ (`permutation_matrix`).
+2. **Part 1 — Mutual Information ($`D_{\mathrm{KL}}`$) Minimization via Linear MSE Score Function Estimation:** Formulates the ICA objective $`f(B) = -H(Y) + \sum_{m=1}^M H(y_m)`$ for the separating system $`Y = B X`$, derives its matrix gradient $`\frac{\partial f}{\partial B} = \mathbb{E}\left\{\psi_Y(y) x^T\right\} - B^{-T}`$ in terms of the marginal score functions $`\psi_{y_m}(y_m) = -p'_{y_m}(y_m)/p_{y_m}(y_m)`$, approximates each marginal score function linearly via $`\hat{\psi}_Y(y) = \theta^T K(y)`$ using the $`5`$-th degree polynomial kernel $`K(y) = [1, y, y^2, y^3, y^4, y^5]^T`$ under the integration-by-parts MSE identity $`\hat{\theta} = \left(\mathbb{E}\{K(y)K^T(y)\}\right)^{-1}\mathbb{E}\{K'(y)\}`$, optimizes $`B`$ via Steepest Descent with row-wise unit-norm projection, and evaluates the global system matrix $`P = B A`$ (`permutation_matrix`).
 3. **Part 2 — Permutation, Sign, and Scale Disambiguation & Reconstruction Error Evaluation:** Resolves the inherent permutation, sign, and scaling ambiguities of BSS by matching each separated row of $`\hat{S} = B X`$ to the ground-truth source matrix $`S`$ via maximum absolute cross-correlation and energy normalization ($`\Vert{}\hat{s}_m\Vert{}_2 = \Vert{}s_m\Vert{}_2`$), overlays the recovered sources $`\hat{s}_m(t)`$ on the true sources $`s_m(t)`$, and computes the normalized Frobenius reconstruction error $`E = \Vert{}\hat{S} - S\Vert{}_F^2 / \Vert{}S\Vert{}_F^2`$.
 4. **Part 3 — Convergence Analysis Across Iterations:** Tracks the Frobenius norm of the cost gradient $`\left\Vert{}\frac{\partial f}{\partial B}\right\Vert{}_F`$ (`score_func`) over $`500`$ and $`5000`$ Steepest Descent iterations to verify convergence toward a stationary point ($`\frac{\partial f}{\partial B} \to 0`$).
 
@@ -117,7 +117,7 @@ As shown in Figures 1.1–1.3 of the report (Pages 1–2), each sensor observati
 Let $`y = B x \in \mathbb{R}^M`$ ($`M = 3`$) denote the output vector of the linear separating system $`Y = B X`$ (Figure 1.4 on Page 3 of the report). The statistical dependence among the components $`y_1, \dots, y_M`$ is measured by their **mutual information**, defined as the Kullback-Leibler divergence between the joint probability density function $`p_Y(y)`$ and the product of the marginal densities $`\prod_{m=1}^M p_{y_m}(y_m)`$:
 
 ```math
-I(Y) = D_{\mathrm{KL}}\!\left( p_Y(y) \,\middle\|\, \prod_{m=1}^M p_{y_m}(y_m) \right)
+I(Y) = D_{\mathrm{KL}}\left( p_Y(y) \,\middle\|\, \prod_{m=1}^M p_{y_m}(y_m) \right)
 = \int p_Y(y) \log \frac{p_Y(y)}{\prod_{m=1}^M p_{y_m}(y_m)} \, dy
 = -H(y) + \sum_{m=1}^M H(y_m),
 ```
@@ -156,17 +156,17 @@ Because the observation entropy $`H(x)`$ does not depend on the separating matri
 \psi_Y(y) = \begin{bmatrix} \psi_{y_1}(y_1) \\ \vdots \\ \psi_{y_M}(y_M) \end{bmatrix} \in \mathbb{R}^{M \times 1},
 ```
 
-differentiating $`\sum_{m=1}^M H(y_m) = -\sum_{m=1}^M \mathbb{E}\!\left\{\log p_{y_m}(b_m^T x)\right\}`$ with respect to the rows $`b_m^T`$ of $`B`$ yields
+differentiating $`\sum_{m=1}^M H(y_m) = -\sum_{m=1}^M \mathbb{E}\left\{\log p_{y_m}(b_m^T x)\right\}`$ with respect to the rows $`b_m^T`$ of $`B`$ yields
 
 ```math
-\frac{\partial}{\partial B} \sum_{m=1}^M H(y_m) = \mathbb{E}\!\left\{ \psi_Y(y) x^T \right\}.
+\frac{\partial}{\partial B} \sum_{m=1}^M H(y_m) = \mathbb{E}\left\{ \psi_Y(y) x^T \right\}.
 ```
 
 Combining both terms produces the exact matrix gradient of $`f(B)`$ (Page 3 of the report):
 
 ```math
 \boxed{
-\frac{\partial f}{\partial B} = \mathbb{E}\!\left\{ \psi_Y(y) x^T \right\} - B^{-T}.
+\frac{\partial f}{\partial B} = \mathbb{E}\left\{ \psi_Y(y) x^T \right\} - B^{-T}.
 }
 ```
 
@@ -187,34 +187,34 @@ To find the optimal parameter vector $`\theta \in \mathbb{R}^{6 \times 1}`$ with
 ```math
 \begin{aligned}
 \mathcal{J}_{\mathrm{MSE}}(\theta)
-&= \mathbb{E}\!\left\{ \left( \psi_Y(y) - \theta^T K(y) \right)^2 \right\} \\
-&= \mathbb{E}\!\left\{\psi_Y^2(y)\right\} + \mathbb{E}\!\left\{ \theta^T K(y) K^T(y) \theta \right\} - 2\mathbb{E}\!\left\{ \theta^T K(y) \psi_Y(y) \right\}.
+&= \mathbb{E}\left\{ \left( \psi_Y(y) - \theta^T K(y) \right)^2 \right\} \\
+&= \mathbb{E}\left\{\psi_Y^2(y)\right\} + \mathbb{E}\left\{ \theta^T K(y) K^T(y) \theta \right\} - 2\mathbb{E}\left\{ \theta^T K(y) \psi_Y(y) \right\}.
 \end{aligned}
 ```
 
 Using the definition $`\psi_Y(y) = -p'_Y(y)/p_Y(y)`$ and applying integration by parts under the standard boundary condition $`\lim_{y \to \pm\infty} p_Y(y) K(y) = 0`$:
 
 ```math
-\mathbb{E}\!\left\{ K(y) \psi_Y(y) \right\}
+\mathbb{E}\left\{ K(y) \psi_Y(y) \right\}
 = \int_{-\infty}^{\infty} K(y) \left( -\frac{p'_Y(y)}{p_Y(y)} \right) p_Y(y) \, dy
 = -\int_{-\infty}^{\infty} K(y) p'_Y(y) \, dy
 = -\Big[ K(y) p_Y(y) \Big]_{-\infty}^{\infty} + \int_{-\infty}^{\infty} K'(y) p_Y(y) \, dy
-= \mathbb{E}\!\left\{ K'(y) \right\}.
+= \mathbb{E}\left\{ K'(y) \right\}.
 ```
 
 Dropping the $`\theta`$-independent constant $`\mathbb{E}\{\psi_Y^2(y)\}`$ yields the tractable quadratic objective $`g(\theta)`$ written on Page 3 of the report:
 
 ```math
-g(\theta) = \mathbb{E}\!\left\{ \theta^T K(y) K^T(y) \theta \right\} - 2\mathbb{E}\!\left\{ \theta^T K'(y) \right\}.
+g(\theta) = \mathbb{E}\left\{ \theta^T K(y) K^T(y) \theta \right\} - 2\mathbb{E}\left\{ \theta^T K'(y) \right\}.
 ```
 
 Setting the gradient $`\frac{\partial g}{\partial \theta}`$ to zero gives the closed-form normal equations for $`\hat{\theta}`$:
 
 ```math
-\frac{\partial g}{\partial \theta} = 2\mathbb{E}\!\left\{ K(y) K^T(y) \right\} \theta - 2\mathbb{E}\!\left\{ K'(y) \right\} = 0
+\frac{\partial g}{\partial \theta} = 2\mathbb{E}\left\{ K(y) K^T(y) \right\} \theta - 2\mathbb{E}\left\{ K'(y) \right\} = 0
 \quad \Longrightarrow \quad
 \boxed{
-\hat{\theta} = \left( \mathbb{E}\!\left\{ K(y) K^T(y) \right\} \right)^{-1} \mathbb{E}\!\left\{ K'(y) \right\},
+\hat{\theta} = \left( \mathbb{E}\left\{ K(y) K^T(y) \right\} \right)^{-1} \mathbb{E}\left\{ K'(y) \right\},
 \qquad
 \hat{\psi}_Y(y) = \hat{\theta}^T K(y).
 }
@@ -285,7 +285,7 @@ To compare $`\hat{S}`$ directly against the ground-truth source matrix $`S`$, `c
 **Step 2 — Greedy channel matching and sign alignment:** For each separated channel $`i = 1, 2, 3`$, compute the cross-correlation vector with the remaining unmatched rows of $`S_{\mathrm{temp}}`$:
 
 ```math
-\mathrm{corr} = \hat{s}_i^{\mathrm{raw}} S_{\mathrm{temp}}^T \in \mathbb{R}^{1 \times 3},
+\mathrm{corr} = \hat{s}_i^{\mathrm{raw}} \, S_{\mathrm{temp}}^T \in \mathbb{R}^{1 \times 3},
 \qquad
 \mathrm{ind} = \arg\max_{j \in \{1, 2, 3\}} \left|\mathrm{corr}(j)\right|.
 ```
@@ -293,7 +293,7 @@ To compare $`\hat{S}`$ directly against the ground-truth source matrix $`S`$, `c
 Zero out the matched row `S_temp(ind, :) = 0` so each ground-truth source is matched exactly once, and align the sign and energy of row `ind`:
 
 ```math
-\hat{s}_{\mathrm{ind}} \leftarrow \mathrm{sign}\!\big(\mathrm{corr}(\mathrm{ind})\big) \, \hat{s}_i^{\mathrm{raw}},
+\hat{s}_{\mathrm{ind}} \leftarrow \mathrm{sign}(\mathrm{corr}(\mathrm{ind})) \, \hat{s}_i^{\mathrm{raw}},
 \qquad
 \hat{s}_{\mathrm{ind}} \leftarrow \hat{s}_{\mathrm{ind}} \frac{\|s_{\mathrm{ind}}\|_2}{\|\hat{s}_{\mathrm{ind}}\|_2}.
 ```
@@ -317,7 +317,7 @@ E = 0.22726.
 Although the theoretical cost function is the mutual information $`f(B) = -H(y) + \sum_{m=1}^M H(y_m)`$, evaluating differential entropies $`H(y_m)`$ directly requires density integration at each step. Instead, as explained in Part 3 of the report (Page 4), `codes/Section1.m` (line 90) monitors the **Frobenius norm of the objective gradient** at each iteration $`k`$:
 
 ```math
-\mathrm{score\_func}(k) = \left\| \frac{\partial f}{\partial B}\!\left(B^{(k)}\right) \right\|_F
+\mathrm{score\_func}(k) = \left\| \frac{\partial f}{\partial B}\left(B^{(k)}\right) \right\|_F
 = \left\| \frac{1}{T} \hat{\Psi}^{(k)} X^T - \left(B^{(k)}\right)^{-T} \right\|_F.
 ```
 
